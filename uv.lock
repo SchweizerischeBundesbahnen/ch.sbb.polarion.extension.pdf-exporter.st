@@ -464,7 +464,7 @@ requires-dist = [
     { name = "opencv-python-headless", specifier = "==5.1.0.95" },
     { name = "pypdf", specifier = "==7.2.0" },
     { name = "pypdfium2", specifier = "==5.15.2" },
-    { name = "python-sbb-polarion", git = "https://github.com/SchweizerischeBundesbahnen/python-sbb-polarion?tag=v5.2.0" },
+    { name = "python-sbb-polarion", git = "https://github.com/SchweizerischeBundesbahnen/python-sbb-polarion?tag=v5.2.1" },
     { name = "ruff", specifier = "==0.17.6" },
     { name = "testcontainers", specifier = "==4.15.0" },
     { name = "tox", specifier = ">=4,<5" },
@@ -626,8 +626,8 @@ wheels = [
 
 [[package]]
 name = "python-sbb-polarion"
-version = "5.2.0"
-source = { git = "https://github.com/SchweizerischeBundesbahnen/python-sbb-polarion?tag=v5.2.0#2009422aa61bebcd81ad75d2991c0c52335ce3a8" }
+version = "5.2.1"
+source = { git = "https://github.com/SchweizerischeBundesbahnen/python-sbb-polarion?tag=v5.2.1#bbdbe8cc1758adfd19cfce1dc32013b5692f75d4" }
 dependencies = [
     { name = "docker" },
     { name = "ldap3" },
