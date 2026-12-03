@@ -26,6 +26,14 @@ In this mode, the tests will be executed against running Polarion server specifi
 |-----------|---------------|---------------------------------|--------------------------------------|
 | app_url   | -             | yes                             | Base URL of external Polarion server |
 | app_token | -             | yes                             | Authentication token                 |
+| app_username | -          | for UI tests                    | Polarion user for the browser login  |
+| app_password | -          | for UI tests                    | Password of `app_username`           |
+
+The UI tests (`test_collection_ui.py`) open Polarion pages in a browser, which runs in a Docker container, and export through
+the "Export to PDF" dialog, the Document Properties sidebar and the bulk export widget. They compare the pages of the files the
+browser saved with the images in `test-data/expected`. A run which names no user skips them.
+They compare pictures of the dialogs and of the sidebar with the images there too. To replace those, run the tests with the
+environment variable `UPDATE_SNAPSHOTS=1`, then check the new images.
 
 ### IntelliJ
 - install Python plugin
@@ -61,6 +69,15 @@ uv run python tests/run.py --tc_polarion_image_name=polarion:2512 --tc_weasyprin
 | tc_admin_utility_version         | 1.8.0         | no                            | Version of admin-utility extension used to initialize polarion instance and prepare test data                                                  |
 
 All parameters can be specified as environment variables.
+
+The UI tests need the toolbar button of the extension, which a new container does not show: Polarion reads
+`scriptInjection.dleEditorHead` from Administration only, and in `polarion.properties` the key carries a prefix. The
+button of a live report and of a wiki page comes with `scriptInjection.mainHead` in the same way. They also need the
+user of the container:
+```bash
+export APP_USERNAME=admin APP_PASSWORD=admin
+export TC_POLARION_EXTRA_PROPERTIES='com.siemens.polarion.scriptInjection.dleEditorHead=<script src="/polarion/pdf-exporter/js/dle-toolbar.js"></script>;com.siemens.polarion.scriptInjection.mainHead=<script src="/polarion/pdf-exporter/js/live-reports.js" data-expand-tools="true"></script><script src="/polarion/pdf-exporter/js/classic-wiki.js" data-expand-tools="true"></script>'
+```
 
 ## 3. PDF Variants Testing with VeraPDF
 
