@@ -51,9 +51,15 @@ STYLE_PACKAGE: str = "Style package:"
 TOAST: str = "[data-sonner-toast]"
 # What Polarion lays over the page while a dialog of its own is shown: nothing under it can be clicked
 GLASS_OF_POLARION_DIALOG: str = ".polarion-ClientDialog-Glass"
+# The consent to the collection of usage data, which Polarion asks an administrator for until it is answered
+CONSENT_DIALOG: str = "Product Excellence Program"
+DECLINE_OF_CONSENT_DIALOG: str = "DECLINE"
+SAVE_OF_CONSENT_DIALOG: str = "Save"
+# A dialog of Polarion, the glass under it apart
+POLARION_DIALOG: str = "[class*='Dialog']:not([class*='Glass'])"
 # What the dialogs of Polarion shown on the page say, the glass apart
 TEXT_OF_POLARION_DIALOGS: str = """() => [...document.querySelectorAll('[class*="Dialog"]')]
-    .filter(element => !String(element.getAttribute('class')).includes('Glass') && element.offsetParent !== null)
+    .filter(element => !String(element.getAttribute('class')).includes('Glass') && element.getClientRects().length > 0)
     .map(element => element.innerText.trim())
     .filter(Boolean)
     .slice(0, 3)
@@ -103,20 +109,33 @@ class PolarionPageTestCase(UiTestCase):
     """Opens the pages of Polarion for the tests in a browser."""
 
     def _open_page(self, path: str) -> Page:
-        """Open a page of Polarion, and tell of a dialog of Polarion which is shown over it.
+        """Open a page of Polarion, and take the dialogs of Polarion which are shown over it out of the way.
 
         Such a dialog fails every click on the page with a timeout which names the glass and nothing else.
-        What the dialog says is printed, and a picture of the page is saved to the output folder.
+        The consent a new server asks its first user for is declined. Of any other dialog what it says is
+        printed, and a picture of the page is saved to the output folder.
         """
         page: Page = self.ui_browser.open_page(path)
-        # Once for a page: the dialog is left as it is, so it would be told of before every click
-        page.add_locator_handler(page.locator(GLASS_OF_POLARION_DIALOG).first, lambda: self._tell_of_polarion_dialog(page), no_wait_after=True, times=1)
+        told: list[str] = []
+        # The glass may stay after the handler, where the dialog is one which is only told of
+        page.add_locator_handler(page.locator(GLASS_OF_POLARION_DIALOG).first, lambda: self._handle_polarion_dialog(page, told), no_wait_after=True)
         return page
 
-    def _tell_of_polarion_dialog(self, page: Page) -> None:
-        name: str = f"{self.id().rsplit('.', maxsplit=1)[-1]}_polarion_dialog"
-        page.screenshot(path=self.output_image(name))
-        print(f"Polarion shows a dialog over the page, see {name}.png: {page.evaluate(TEXT_OF_POLARION_DIALOGS)!r}")  # noqa: T201
+    def _handle_polarion_dialog(self, page: Page, told: list[str]) -> None:
+        consent: Locator = page.locator(POLARION_DIALOG, has_text=CONSENT_DIALOG).first
+        decline: Locator = consent.get_by_text(DECLINE_OF_CONSENT_DIALOG, exact=True)
+        if decline.count() > 0:
+            # The answer is one of two radio buttons, and the dialog takes it with its button
+            decline.first.click()
+            consent.get_by_text(SAVE_OF_CONSENT_DIALOG, exact=True).first.click()
+            page.locator(GLASS_OF_POLARION_DIALOG).first.wait_for(state="hidden")
+            return
+        # Once for a page: the dialog is left as it is, so it would be told of before every click
+        if not told:
+            name: str = f"{self.id().rsplit('.', maxsplit=1)[-1]}_polarion_dialog"
+            told.append(name)
+            page.screenshot(path=self.output_image(name))
+            print(f"Polarion shows a dialog over the page, see {name}.png: {page.evaluate(TEXT_OF_POLARION_DIALOGS)!r}")  # noqa: T201
 
 
 class ExportFormUiTestCase(PolarionPageTestCase, PdfExporterTestCase):  # ty: ignore[invalid-generic-class]
