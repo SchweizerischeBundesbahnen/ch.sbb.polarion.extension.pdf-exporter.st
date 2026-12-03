@@ -200,6 +200,7 @@ class PdfExporterAdminTemplatesUiTest(AdminUiTestCase):
 
     def _template_of_cover_page(self, template: str) -> JsonDict:
         api: PolarionPdfExporterApi = self._api()
-        read: Response = api.polarion_connection.api_request_get(f"{api.rest_api_url}/settings/{PdfExporterFeature.COVER_PAGE}/templates/{template}/content")
+        url: str = f"{api.rest_api_url}/settings/{PdfExporterFeature.COVER_PAGE}/templates/{template}/content"
+        read: Response = api.polarion_connection.api_request_get(url)
         self.assertEqual(HTTPStatus.OK, read.status_code, read.text)
         return read.json()

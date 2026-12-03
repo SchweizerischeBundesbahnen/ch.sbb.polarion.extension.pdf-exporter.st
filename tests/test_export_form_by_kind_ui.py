@@ -6,7 +6,7 @@ from urllib.parse import quote
 
 from playwright.sync_api import expect
 
-from tests.export_form_ui_test_case import IDS_OF_DIALOG, PAGE_BEHIND_COVERED, ROWS_OF_SOME_KINDS, ExportFormUiTestCase
+from tests.export_form_ui_test_case import IDS_OF_DIALOG, PAGE_BEHIND_COVERED, ROWS_OF_SOME_KINDS, WEBHOOKS_NOT_OFFERED, ExportFormUiTestCase
 
 
 if TYPE_CHECKING:
@@ -176,7 +176,7 @@ class PdfExporterExportFormByKindUiTest(ExportFormUiTestCase):
             file_name_differs: Whether the file name is painted over: the one of a page or a test run ends with a date or a title of the server
         """
         dialog: Locator = self._form(page, IDS_OF_DIALOG)
-        self._assert_looks_as_expected(dialog, name, covered=dialog.locator(f"#{IDS_OF_DIALOG}filename") if file_name_differs else None, style=PAGE_BEHIND_COVERED)
+        self._assert_looks_as_expected(dialog, name, covered=dialog.locator(f"#{IDS_OF_DIALOG}filename") if file_name_differs else None, style=PAGE_BEHIND_COVERED + WEBHOOKS_NOT_OFFERED)
 
     def _rows_of_package(self, page: Page) -> set[str]:
         """Pick the style package which shows its settings, and return the rows the dialog offers with it."""

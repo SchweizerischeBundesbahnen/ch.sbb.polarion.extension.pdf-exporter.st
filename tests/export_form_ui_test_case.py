@@ -33,6 +33,9 @@ PAGE_BEHIND_COVERED: str = "dialog::backdrop { background: rgb(255, 255, 255) !i
 # The dialog of several items offers to merge them where the server has a bulk processing service, which not every
 # server has. A picture of that dialog is taken without the offer, so that it is the same with the service and without
 MERGE_NOT_OFFERED: str = ".pdf-section:has(#popup-merge-into-single-pdf) { display: none !important; }"
+# The dialog offers the webhooks only where the server has them enabled, which is not what its picture is about.
+# The row stays where it is and is not drawn, so the rows around it do not move
+WEBHOOKS_NOT_OFFERED: str = ".property-wrapper:has(#popup-webhooks-checkbox) { visibility: hidden !important; }"
 EXPORT_BUTTON_OF_TOOLBAR: str = "Export to PDF"
 EXPORT_BUTTON_OF_DIALOG: str = "Export"
 # The button of the pdf-exporter section of the Document Properties sidebar
