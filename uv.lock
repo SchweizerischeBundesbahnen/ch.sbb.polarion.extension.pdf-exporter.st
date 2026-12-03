@@ -251,6 +251,34 @@ wheels = [
 ]
 
 [[package]]
+name = "greenlet"
+version = "3.5.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/3e/6e/0091f175ccd02b02bc8811bbcbcc6ac2e980be116e3b2f7a736ca322bf84/greenlet-3.5.6.tar.gz", hash = "sha256:8e67c43bdfc88d5fee6db0d3e40175b362fc95fb85f0412d233b9b203c53a575", size = 207653, upload-time = "2026-09-14T15:42:51.806Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cd/72/3882855a75838faeb54a58aeef4fd77d20b2a86d4bad570c70d41b565dcf/greenlet-3.5.6-cp315-cp315-macosx_11_0_universal2.whl", hash = "sha256:3ac3494c381dab876cad7d0b22f3a722f3e0c8deb3a65b9e7f35ad7f58b8fcb3", size = 295926, upload-time = "2026-09-14T14:27:21.16Z" },
+    { url = "https://files.pythonhosted.org/packages/10/1f/be4d957d8a9b90bcbe8db206548a42134d96222d43e5ed3fc4708fb6e24b/greenlet-3.5.6-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:602024dae6d77e161f4b89491b62ca1d4f19949d79d47b2db057e476d21179d6", size = 666910, upload-time = "2026-09-14T15:12:07.901Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/af/60d62571a7d6de961e4ce7625d6c2faf359345659fc782d2cdf517c34577/greenlet-3.5.6-cp315-cp315-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:f8e63209c3e1e828ee6a457529b4a6d8b05d050fe0ae03a7ae49e967c5d312e0", size = 677415, upload-time = "2026-09-14T15:20:48.817Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/41/b3114c97c10e796010f00a30f51c81470072bca4b53e396ccca87484fcf7/greenlet-3.5.6-cp315-cp315-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:9133d68624b1f2e89ec2f554d56aea8a5b0d7168cd9320200ba58d4d794845a4", size = 681337, upload-time = "2026-09-14T15:25:12.812Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/16/ac9e547b611539aaed1870eb1d6ddc57abdd5924b3a99bb9b5f0b44176b8/greenlet-3.5.6-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ccadce0130fd813ec86ebfe969a6c58b42acc1d0fe55a47525375b740e07b605", size = 675927, upload-time = "2026-09-14T14:36:05.34Z" },
+    { url = "https://files.pythonhosted.org/packages/48/1b/d41861c2fa00968e39e467a495ca8db9ce9b6310a5d9b57561b3d0dc48fa/greenlet-3.5.6-cp315-cp315-manylinux_2_39_riscv64.whl", hash = "sha256:5adcbbfe78bdc242c71740a02e0991cc1b2f34d33c8bb15ca45eee8fd1140942", size = 487339, upload-time = "2026-09-14T15:28:43.497Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/b1/b7ba08d6431121741f1d30be0d5d292e76873325179a63586cd9217b62f6/greenlet-3.5.6-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:9297fb9c39b9a2c039dbcd306c410bd6906b95244dec3bba4318d36c718c164c", size = 1637236, upload-time = "2026-09-14T15:10:12.442Z" },
+    { url = "https://files.pythonhosted.org/packages/af/c5/3b1cbc68f0c082022fc8717f7fe4b8b13b8d583c52352be37f4e9f55bcd2/greenlet-3.5.6-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:b374e79ffa7511afc11773aef40a4ccea6191fba1c856ea2f9c56738dca69d7a", size = 1698526, upload-time = "2026-09-14T14:35:56.039Z" },
+    { url = "https://files.pythonhosted.org/packages/de/56/12941ed2711400451c89d544e10f831800a2770f19dd55eac8f0f7f2003b/greenlet-3.5.6-cp315-cp315-win_amd64.whl", hash = "sha256:7969bffa322c097bd46ae595ada6a931cefda613f18ba64587e9cff4cb320756", size = 327739, upload-time = "2026-09-14T14:23:55.768Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/3b/576b9ed5ac929252e340cf60b4bcb6a8515350dc20797064b1922dc4ea75/greenlet-3.5.6-cp315-cp315-win_arm64.whl", hash = "sha256:8dba0129b93e7091dfefaf4cf7000172741bff7f47bf6326fcf17f32fbb54d6b", size = 311715, upload-time = "2026-09-14T14:28:25.154Z" },
+    { url = "https://files.pythonhosted.org/packages/16/c2/86cfc5555a98e12b86966ddbd24fd39af32f71f2f785c6595b7feb2db156/greenlet-3.5.6-cp315-cp315t-macosx_11_0_universal2.whl", hash = "sha256:de3de000d459402cda015068fd135aa50c0bf6f2477a80d4da1e646f123b4e78", size = 306244, upload-time = "2026-09-14T14:27:57.565Z" },
+    { url = "https://files.pythonhosted.org/packages/14/6d/83ffc9d05a75a80ab3a7595dbb1d9604e5d4fc2996d73a8ae2dbd1284900/greenlet-3.5.6-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:45663c01a4de48b9a64a2ee1509d92d1dfd3afb02b2ccfc9333029d11aef996a", size = 676578, upload-time = "2026-09-14T15:12:09.468Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/d6/c2cf684810e5caded075970aaadea654ecb58b8382b9aecf1d231b936894/greenlet-3.5.6-cp315-cp315t-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:3deccbb57a481e3a408fe61cdfd5c13e0678fc0a30fdd09597917ca87b4be877", size = 684203, upload-time = "2026-09-14T15:20:50.261Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/d1/039c353d5593a97a89699e989324c9bc86af499e6c6152fe0180f5742204/greenlet-3.5.6-cp315-cp315t-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:63aff70fe5aac59c72215f42ec39fcb59ff46774fa966e717f8ecb6ee2273577", size = 686023, upload-time = "2026-09-14T15:25:14.528Z" },
+    { url = "https://files.pythonhosted.org/packages/62/19/00e1bee5d2af890dc8f400b54d0b0f9b489965f92bc12b407ff72cc6f469/greenlet-3.5.6-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:311018b46472fb26ee85870847fb89eb64cc8aaddb617400789d87076f7cfeec", size = 681253, upload-time = "2026-09-14T14:36:06.742Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/62/97ceb8e0b2ea96046cdf8e95b042715020ebb12d83ea0690db80a8f03d23/greenlet-3.5.6-cp315-cp315t-manylinux_2_39_riscv64.whl", hash = "sha256:520648db8fb92eef7b3e6013f5a6f901cdf0d6685f639c2f7a245879f865bef7", size = 517058, upload-time = "2026-09-14T15:28:44.924Z" },
+    { url = "https://files.pythonhosted.org/packages/89/58/c9275fd0ca195d1d3402931bcce8cfcc74726ff76efb1883d229e6e1a3d7/greenlet-3.5.6-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:7f924a5a9d5890649566f2f6682e0d8ad8ca23028bacffbbac36dbd7fd680176", size = 1645988, upload-time = "2026-09-14T15:10:13.758Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/36/b35747582fa4f1a5453f8f3002405dbac788e450cec7674dc2d204b6ccb5/greenlet-3.5.6-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:de9923832f2d8c1a5ecd8d7260465a6ca5a86888a0d129e3bd5cf0406d2fc5bf", size = 1702383, upload-time = "2026-09-14T14:35:58.143Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/69/6ec22ac9351e474d2a134d0ff9400dc80362d1c20f0721088ffffdfc205b/greenlet-3.5.6-cp315-cp315t-win_amd64.whl", hash = "sha256:2ab5f42ac6c238eb71770715e6e909ad9a1a92b6c681ccb64cd5a0f07edb953f", size = 331845, upload-time = "2026-09-14T14:27:41.723Z" },
+    { url = "https://files.pythonhosted.org/packages/30/cf/697c051fd534e223461fb8b523890e21a24eeca229cd50624cff6f02fabd/greenlet-3.5.6-cp315-cp315t-win_arm64.whl", hash = "sha256:f9fe868463ec7e1363733af77e38a5fda3e9b63940337048c945d69e0c80ff24", size = 315070, upload-time = "2026-09-14T14:22:21.476Z" },
+]
+
+[[package]]
 name = "identify"
 version = "2.6.20"
 source = { registry = "https://pypi.org/simple" }
@@ -429,6 +457,25 @@ wheels = [
 ]
 
 [[package]]
+name = "playwright"
+version = "1.65.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "greenlet" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/57/e5/a02f83086bdc1d3737f6600d32002677dd5ac9bccd7780c7d4acc2680233/playwright-1.65.3.tar.gz", hash = "sha256:fbe0fd38372d3ca749f5d0b9fabfc4d7219312e22221d2f3c89bd0ba4ad144bf", size = 10226043, upload-time = "2026-12-01T22:25:05.68Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/48/7f/4c23d00929596f5c89f1b52b4bcc0dfdf1438f9ef0d3b500e1c951cc146d/playwright-1.65.3-py3-none-macosx_10_13_x86_64.whl", hash = "sha256:2456d6192714c6ac74157beb1db37e37d760b7da087ccdd9cdd265fda3000542", size = 50303241, upload-time = "2026-12-01T22:24:42.147Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/f7/72b7ba0e8b7ce85e8648fb5292ebbd8f9981d87dbd081dcb071d3eb9c8e6/playwright-1.65.3-py3-none-macosx_11_0_arm64.whl", hash = "sha256:eace3b4f17ff65d44c2460b1abdbc01e8722b0680527ef6c0055ef2175b8947e", size = 48759625, upload-time = "2026-12-01T22:24:45.591Z" },
+    { url = "https://files.pythonhosted.org/packages/64/6d/e4593d81fd3d918ebf94ba0d2ddc2b431daebffb1f7196e9bcd5032692ee/playwright-1.65.3-py3-none-macosx_11_0_universal2.whl", hash = "sha256:3d74faa13cd55a6021c79ec9c2c8e9dbc42d0189d0da33934b62ecee4c5b9ca1", size = 50303242, upload-time = "2026-12-01T22:24:48.558Z" },
+    { url = "https://files.pythonhosted.org/packages/83/c3/a8f0cdfb74f3f003cef75d542043a051927ba13d9d32d1d4852601bff53e/playwright-1.65.3-py3-none-manylinux1_x86_64.whl", hash = "sha256:e1615b0858acfc20ca2b81bfdb74a0792a5e614889f296300d222446a55a77bf", size = 54398060, upload-time = "2026-12-01T22:24:51.498Z" },
+    { url = "https://files.pythonhosted.org/packages/68/82/66829d7dd832368e02dba6345b3ee0efe5f8e1d00a9d74056dc256455fec/playwright-1.65.3-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:ab3661382c10e654ac9fb5623958d8d349d1971e078ee9ac58fe78f19395413f", size = 53620824, upload-time = "2026-12-01T22:24:54.754Z" },
+    { url = "https://files.pythonhosted.org/packages/93/cd/6b067ff7c449c93095a846464a051bc7274a3d8afd12702e3170362a21cf/playwright-1.65.3-py3-none-win32.whl", hash = "sha256:ca8d8dd27d678b2beea9bde3dc3819f7e461848ea197eb5578c006bc9d2f91a8", size = 42583553, upload-time = "2026-12-01T22:24:57.489Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/20/903370e136597096197c6a1516a51da837667f73e3a138514178cd85e62d/playwright-1.65.3-py3-none-win_amd64.whl", hash = "sha256:679ef01e2b5af0d46338945614abb1d9243bba6c89a541ea1683140f25582cb4", size = 42583562, upload-time = "2026-12-01T22:25:00.248Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/f9/580e46ee19dc0edb16f5fd9414102914eef09a6964b8e7c39bc53b46b811/playwright-1.65.3-py3-none-win_arm64.whl", hash = "sha256:ca342de62a57ebb7576bbe0d26474ffcd6b28473d7a33b90f38f1ae331852c59", size = 38164257, upload-time = "2026-12-01T22:25:03.249Z" },
+]
+
+[[package]]
 name = "pluggy"
 version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -445,7 +492,7 @@ dependencies = [
     { name = "opencv-python-headless" },
     { name = "pypdf" },
     { name = "pypdfium2" },
-    { name = "python-sbb-polarion" },
+    { name = "python-sbb-polarion", extra = ["ui"] },
     { name = "ruff" },
     { name = "testcontainers" },
     { name = "tox" },
@@ -464,7 +511,7 @@ requires-dist = [
     { name = "opencv-python-headless", specifier = "==5.1.0.95" },
     { name = "pypdf", specifier = "==7.2.0" },
     { name = "pypdfium2", specifier = "==5.15.2" },
-    { name = "python-sbb-polarion", git = "https://github.com/SchweizerischeBundesbahnen/python-sbb-polarion?tag=v5.2.2" },
+    { name = "python-sbb-polarion", extras = ["ui"], git = "https://github.com/SchweizerischeBundesbahnen/python-sbb-polarion?tag=v5.2.2" },
     { name = "ruff", specifier = "==0.17.6" },
     { name = "testcontainers", specifier = "==4.15.0" },
     { name = "tox", specifier = ">=4,<5" },
@@ -639,6 +686,12 @@ dependencies = [
     { name = "sshtunnel" },
     { name = "testcontainers" },
     { name = "tzlocal" },
+]
+
+[package.optional-dependencies]
+ui = [
+    { name = "opencv-python-headless" },
+    { name = "playwright" },
 ]
 
 [[package]]
