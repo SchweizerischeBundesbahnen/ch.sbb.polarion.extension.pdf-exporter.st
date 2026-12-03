@@ -39,7 +39,9 @@ env:
   # click. In polarion.properties the key carries its full name: the short scriptInjection.dleEditorHead
   # is read only from the Configuration Properties of the administration. The one after it puts the
   # button into the toolbars of a live report and of a wiki page, and keeps them expanded
-  TC_POLARION_EXTRA_PROPERTIES: ch.sbb.polarion.extension.pdf-exporter.weasyprint.apiKeySecret=weasyprint.api.key;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.service=https://bulk.system-tests:9070;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.apiKeySecret=bulk.processing.api.key;com.siemens.polarion.scriptInjection.dleEditorHead=<script src="/polarion/pdf-exporter/js/dle-toolbar.js"></script>;com.siemens.polarion.scriptInjection.mainHead=<script src="/polarion/pdf-exporter/js/live-reports.js" data-expand-tools="true"></script><script src="/polarion/pdf-exporter/js/classic-wiki.js" data-expand-tools="true"></script>
+  # webhooks.enabled lets the Webhooks page of the administration list and save webhooks, which the UI
+  # cases of that page do. Without it the page says the webhooks are not enabled, and those cases are skipped
+  TC_POLARION_EXTRA_PROPERTIES: ch.sbb.polarion.extension.pdf-exporter.weasyprint.apiKeySecret=weasyprint.api.key;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.service=https://bulk.system-tests:9070;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.apiKeySecret=bulk.processing.api.key;ch.sbb.polarion.extension.pdf-exporter.webhooks.enabled=true;com.siemens.polarion.scriptInjection.dleEditorHead=<script src="/polarion/pdf-exporter/js/dle-toolbar.js"></script>;com.siemens.polarion.scriptInjection.mainHead=<script src="/polarion/pdf-exporter/js/live-reports.js" data-expand-tools="true"></script><script src="/polarion/pdf-exporter/js/classic-wiki.js" data-expand-tools="true"></script>
   # the same name, used below to seed the key into that secret. The two literals sit together so an
   # edit to one is made looking at the other
   WEASYPRINT_API_KEY_SECRET: weasyprint.api.key

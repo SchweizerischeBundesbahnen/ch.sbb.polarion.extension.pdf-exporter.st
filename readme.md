@@ -72,11 +72,12 @@ All parameters can be specified as environment variables.
 
 The UI tests need the toolbar button of the extension, which a new container does not show: Polarion reads
 `scriptInjection.dleEditorHead` from Administration only, and in `polarion.properties` the key carries a prefix. The
-button of a live report and of a wiki page comes with `scriptInjection.mainHead` in the same way. They also need the
+button of a live report and of a wiki page comes with `scriptInjection.mainHead` in the same way. The tests of the
+Webhooks page of the administration are skipped unless `webhooks.enabled` is set. They also need the
 user of the container:
 ```bash
 export APP_USERNAME=admin APP_PASSWORD=admin
-export TC_POLARION_EXTRA_PROPERTIES='com.siemens.polarion.scriptInjection.dleEditorHead=<script src="/polarion/pdf-exporter/js/dle-toolbar.js"></script>;com.siemens.polarion.scriptInjection.mainHead=<script src="/polarion/pdf-exporter/js/live-reports.js" data-expand-tools="true"></script><script src="/polarion/pdf-exporter/js/classic-wiki.js" data-expand-tools="true"></script>'
+export TC_POLARION_EXTRA_PROPERTIES='ch.sbb.polarion.extension.pdf-exporter.webhooks.enabled=true;com.siemens.polarion.scriptInjection.dleEditorHead=<script src="/polarion/pdf-exporter/js/dle-toolbar.js"></script>;com.siemens.polarion.scriptInjection.mainHead=<script src="/polarion/pdf-exporter/js/live-reports.js" data-expand-tools="true"></script><script src="/polarion/pdf-exporter/js/classic-wiki.js" data-expand-tools="true"></script>'
 ```
 
 ## 3. PDF Variants Testing with VeraPDF

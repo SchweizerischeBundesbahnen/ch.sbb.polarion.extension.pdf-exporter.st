@@ -111,6 +111,17 @@ class Export(NamedTuple):
 class PolarionPageTestCase(UiTestCase):
     """Opens the pages of Polarion for the tests in a browser."""
 
+    expected_folder = abs_path("../test-data/expected")
+    output_folder = abs_path("../test-data/output")
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        # The browser logs in as a user, which a run with a token alone cannot do
+        arguments: argparse.Namespace = get_script_arguments()
+        if not (os.environ.get("APP_USERNAME") or arguments.app_username) or not (os.environ.get("APP_PASSWORD") or arguments.app_password):
+            raise unittest.SkipTest("the UI tests need a user to log in with: --app_username and --app_password, or APP_USERNAME and APP_PASSWORD")
+        super().setUpClass()
+
     def _open_page(self, path: str) -> Page:
         """Open a page of Polarion, and take the dialogs of Polarion which are shown over it out of the way.
 
@@ -148,17 +159,10 @@ class ExportFormUiTestCase(PolarionPageTestCase, PdfExporterTestCase):  # ty: ig
     The two are one component, and each reads the page and reports on its own, so a test names the one it drives.
     """
 
-    expected_folder = abs_path("../test-data/expected")
-    output_folder = abs_path("../test-data/output")
-
     _style_packages: ClassVar[list[str]]
 
     @classmethod
     def setUpClass(cls) -> None:
-        # The browser logs in as a user, which a run with a token alone cannot do
-        arguments: argparse.Namespace = get_script_arguments()
-        if not (os.environ.get("APP_USERNAME") or arguments.app_username) or not (os.environ.get("APP_PASSWORD") or arguments.app_password):
-            raise unittest.SkipTest("the UI tests need a user to log in with: --app_username and --app_password, or APP_USERNAME and APP_PASSWORD")
         super().setUpClass()
         cls._style_packages = []
 
