@@ -30,6 +30,9 @@ if TYPE_CHECKING:
 # Around the round corners of a dialog, and through its edges where it starts between two pixels, the page shows.
 # What is behind a dialog is not the same on every server, so a picture of a dialog is taken with the page covered
 PAGE_BEHIND_COVERED: str = "dialog::backdrop { background: rgb(255, 255, 255) !important; }"
+# The dialog of several items offers to merge them where the server has a bulk processing service, which not every
+# server has. A picture of that dialog is taken without the offer, so that it is the same with the service and without
+MERGE_NOT_OFFERED: str = ".pdf-section:has(#popup-merge-into-single-pdf) { display: none !important; }"
 EXPORT_BUTTON_OF_TOOLBAR: str = "Export to PDF"
 EXPORT_BUTTON_OF_DIALOG: str = "Export"
 # The button of the pdf-exporter section of the Document Properties sidebar

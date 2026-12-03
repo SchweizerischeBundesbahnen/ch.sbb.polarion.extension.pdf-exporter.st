@@ -8,7 +8,7 @@ from urllib.parse import quote
 from playwright.sync_api import expect
 from python_sbb_polarion.types import MediaType
 
-from tests.export_form_ui_test_case import CONVERT_JOBS_PATH, EXPORT_BUTTON_OF_DIALOG, EXPORT_TIMEOUT_MS, IDS_OF_DIALOG, PAGE_BEHIND_COVERED, ROWS_OF_SOME_KINDS, ExportFormUiTestCase
+from tests.export_form_ui_test_case import CONVERT_JOBS_PATH, EXPORT_BUTTON_OF_DIALOG, EXPORT_TIMEOUT_MS, IDS_OF_DIALOG, MERGE_NOT_OFFERED, PAGE_BEHIND_COVERED, ROWS_OF_SOME_KINDS, ExportFormUiTestCase
 
 
 if TYPE_CHECKING:
@@ -141,7 +141,7 @@ class PdfExporterBulkExportUiTest(ExportFormUiTestCase):
             expect(dialog.locator(AUTO_SELECT)).to_be_checked()
             expect(dialog.locator(STYLE_PACKAGE_SELECT)).to_have_count(0)
             expect(dialog.locator(FILE_NAME)).to_have_count(0)
-            self._assert_looks_as_expected(dialog, LOOK_OF_DIALOG, style=PAGE_BEHIND_COVERED)
+            self._assert_looks_as_expected(dialog, LOOK_OF_DIALOG, style=PAGE_BEHIND_COVERED + MERGE_NOT_OFFERED)
 
             exports: list[JsonDict]
             downloads: list[Download]

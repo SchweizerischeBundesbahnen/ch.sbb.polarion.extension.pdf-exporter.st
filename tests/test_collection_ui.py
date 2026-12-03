@@ -12,7 +12,7 @@ from python_sbb_polarion.util import abs_path
 from python_sbb_polarion.util.argparse import get_script_arguments
 
 from tests.collection_test_case import pdf_text
-from tests.export_form_ui_test_case import PolarionPageTestCase
+from tests.export_form_ui_test_case import MERGE_NOT_OFFERED, PolarionPageTestCase
 from tests.modules_collection_test_case import MODULE_A, MODULE_C, PAGES_AT_HEAD, PAGES_IN_COLLECTION, ModulesCollectionTestCase
 
 
@@ -316,7 +316,7 @@ class PdfExporterCollectionUiTest(PolarionPageTestCase, ModulesCollectionTestCas
             name: The name of the picture
             covered: What is painted over in the picture, as it differs from server to server
         """
-        form.screenshot(path=self.output_image(name), animations="disabled", caret="hide", mask=[covered] if covered else None, style=PAGE_BEHIND_COVERED)
+        form.screenshot(path=self.output_image(name), animations="disabled", caret="hide", mask=[covered] if covered else None, style=PAGE_BEHIND_COVERED + MERGE_NOT_OFFERED)
         self.assert_image_matches_expected(name)
 
     def _compare_pages(self, pdf: bytes, custom_prefix: str) -> None:
