@@ -39,7 +39,7 @@ class PdfExporterExportErrorUiTest(ExportFormUiTestCase):
     """
 
     def test_dialog_reports_a_failed_export_in_the_dialog_and_nowhere_else(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             # Both are on the page, as they are whenever the user has the sidebar shown
             self._show_panel(page)
@@ -56,7 +56,7 @@ class PdfExporterExportErrorUiTest(ExportFormUiTestCase):
             page.close()
 
     def test_document_properties_panel_reports_a_failed_export_in_the_panel(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show_panel(page)
             self._fail_exports(page, REASON)
@@ -75,7 +75,7 @@ class PdfExporterExportErrorUiTest(ExportFormUiTestCase):
     # and the mark is taken off then
     @unittest.expectedFailure
     def test_failure_the_panel_reported_is_not_reported_again_in_the_dialog_opened_over_it(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             self._fail_exports(page, REASON)
             self._show_panel(page).click()
@@ -88,7 +88,7 @@ class PdfExporterExportErrorUiTest(ExportFormUiTestCase):
             page.close()
 
     def test_failure_the_dialog_reported_does_not_move_to_the_panel_when_the_dialog_is_closed(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             self._show_panel(page)
             export_button: Locator = self._show_dialog(page)
@@ -106,7 +106,7 @@ class PdfExporterExportErrorUiTest(ExportFormUiTestCase):
 
     def test_dialog_refuses_chapters_which_are_not_numbers_and_sends_nothing(self) -> None:
         self._create_style_package(PACKAGE, SETTINGS_OF_PACKAGE)
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show_dialog(page)
             self._pick_style_package(page, IDS_OF_DIALOG, PACKAGE)

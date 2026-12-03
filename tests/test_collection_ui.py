@@ -8,11 +8,11 @@ from urllib.parse import quote
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import expect
-from python_sbb_polarion.testing.ui_test_case import UiTestCase
 from python_sbb_polarion.util import abs_path
 from python_sbb_polarion.util.argparse import get_script_arguments
 
 from tests.collection_test_case import pdf_text
+from tests.export_form_ui_test_case import PolarionPageTestCase
 from tests.modules_collection_test_case import MODULE_A, MODULE_C, PAGES_AT_HEAD, PAGES_IN_COLLECTION, ModulesCollectionTestCase
 
 
@@ -64,7 +64,7 @@ UI_PAGE_COUNT: int = 2
 PAGE_BEHIND_COVERED: str = "dialog::backdrop { background: rgb(255, 255, 255) !important; }"
 
 
-class PdfExporterCollectionUiTest(UiTestCase, ModulesCollectionTestCase):  # ty: ignore[invalid-generic-class]
+class PdfExporterCollectionUiTest(PolarionPageTestCase, ModulesCollectionTestCase):  # ty: ignore[invalid-generic-class]
     """The export form exports a document as the page it was opened on shows it, from each place it is shown in.
 
     The collection is named by the address of the page only, and the form is what reads it there and
@@ -239,7 +239,7 @@ class PdfExporterCollectionUiTest(UiTestCase, ModulesCollectionTestCase):  # ty:
             path: The address of the document
             start_export: Brings the form up on the page and returns the click which exports
         """
-        page: Page = self.ui_browser.open_page(path)
+        page: Page = self._open_page(path)
         try:
             click_export: Callable[[], None] = start_export(page)
             with (
@@ -257,7 +257,7 @@ class PdfExporterCollectionUiTest(UiTestCase, ModulesCollectionTestCase):  # ty:
         Args:
             open_dialog_of_widget: Ticks the collection and brings up the export dialog of the widget
         """
-        page: Page = self.ui_browser.open_page(self._path_of_report())
+        page: Page = self._open_page(self._path_of_report())
         try:
             requests: list[Request] = []
             downloads: list[Download] = []

@@ -362,7 +362,7 @@ class PdfExporterBulkExportUiTest(ExportFormUiTestCase):
         space: str
         name: str
         space, name = BULK_EXPORT_PAGE.split("/")
-        page: Page = self.ui_browser.open_page(f"/polarion/#/project/{quote(self.project_id)}/wiki/{quote(space)}/{quote(name)}")
+        page: Page = self._open_page(f"/polarion/#/project/{quote(self.project_id)}/wiki/{quote(space)}/{quote(name)}")
         # The rows of the last widget are read last
         page.locator(WIDGET_OF_TEST_RUNS).locator(ROW).first.wait_for()
         return page

@@ -66,7 +66,7 @@ class PdfExporterRevisionUiTest(ExportFormUiTestCase, ModulesCollectionTestCase)
         self.assertNotIn(DESCRIPTION_AT_HEAD, text)
 
     def _export(self, path: str, ids: str) -> Export:
-        page: Page = self.ui_browser.open_page(path)
+        page: Page = self._open_page(path)
         try:
             return self._export_through(page, self._show(page, ids).click)
         finally:

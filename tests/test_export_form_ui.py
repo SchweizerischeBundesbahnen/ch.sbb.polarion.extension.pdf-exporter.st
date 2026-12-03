@@ -78,7 +78,7 @@ class PdfExporterExportFormUiTest(ExportFormUiTestCase):
         self._check_the_file_is_named_as_typed(IDS_OF_PANEL)
 
     def _check_settings_of_the_picked_package_are_shown_and_exported(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, SHOWN_PACKAGE)
@@ -103,7 +103,7 @@ class PdfExporterExportFormUiTest(ExportFormUiTestCase):
         self.assertIs(False, export.params.get("watermark"))
 
     def _check_settings_of_a_package_which_hides_them_are_exported(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, HIDDEN_PACKAGE)
@@ -120,7 +120,7 @@ class PdfExporterExportFormUiTest(ExportFormUiTestCase):
         self.assertEqual("PORTRAIT", export.params.get("orientation"))
 
     def _check_what_the_user_changed_is_exported(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, SHOWN_PACKAGE)
@@ -144,7 +144,7 @@ class PdfExporterExportFormUiTest(ExportFormUiTestCase):
         self.assertIs(True, export.params.get("cutLocalUrls"))
 
     def _check_the_file_is_named_as_typed(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._form(page, ids).locator(f"#{ids}filename").fill(TYPED_FILE_NAME)

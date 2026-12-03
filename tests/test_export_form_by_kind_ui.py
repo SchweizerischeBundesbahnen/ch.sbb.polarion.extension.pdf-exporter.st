@@ -62,7 +62,7 @@ class PdfExporterExportFormByKindUiTest(ExportFormUiTestCase):
         self._create_style_package(PACKAGE, SETTINGS_OF_PACKAGE)
 
     def test_dialog_of_a_document_offers_what_a_document_has(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             self._show_dialog(page)
             self.assertEqual(ROWS_OF_DOCUMENT, self._rows_of_package(page))
@@ -72,7 +72,7 @@ class PdfExporterExportFormByKindUiTest(ExportFormUiTestCase):
             page.close()
 
     def test_dialog_of_a_live_report_offers_what_a_page_has(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(LIVE_REPORT)))
+        page: Page = self._open_page(self._document_path(quote(LIVE_REPORT)))
         try:
             self._show_dialog(page)
             self.assertEqual(ROWS_OF_PAGE, self._rows_of_package(page))
@@ -81,7 +81,7 @@ class PdfExporterExportFormByKindUiTest(ExportFormUiTestCase):
             page.close()
 
     def test_dialog_of_a_wiki_page_offers_what_a_page_has(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(WIKI_PAGE)))
+        page: Page = self._open_page(self._document_path(quote(WIKI_PAGE)))
         try:
             self._show_dialog_of_wiki_page(page)
             self.assertEqual(ROWS_OF_PAGE, self._rows_of_package(page))
@@ -90,7 +90,7 @@ class PdfExporterExportFormByKindUiTest(ExportFormUiTestCase):
             page.close()
 
     def test_dialog_of_a_test_run_offers_what_a_test_run_has_and_exports_it_as_one(self) -> None:
-        page: Page = self.ui_browser.open_page(self._test_run_path())
+        page: Page = self._open_page(self._test_run_path())
         try:
             export_button: Locator = self._show_dialog(page)
             form: Locator = self._form(page, IDS_OF_DIALOG)
@@ -114,7 +114,7 @@ class PdfExporterExportFormByKindUiTest(ExportFormUiTestCase):
         self.assertIs(False, export.params.get("embedAttachments"))
 
     def test_dialog_of_a_test_run_offers_the_options_of_attachments_while_they_are_asked_for_and_exports_them(self) -> None:
-        page: Page = self.ui_browser.open_page(self._test_run_path())
+        page: Page = self._open_page(self._test_run_path())
         try:
             export_button: Locator = self._show_dialog(page)
             form: Locator = self._form(page, IDS_OF_DIALOG)
@@ -142,7 +142,7 @@ class PdfExporterExportFormByKindUiTest(ExportFormUiTestCase):
         self.assertNotIn("testcaseFieldId", export.params)
 
     def test_dialog_of_a_test_run_exports_no_attachments_once_they_are_switched_off(self) -> None:
-        page: Page = self.ui_browser.open_page(self._test_run_path())
+        page: Page = self._open_page(self._test_run_path())
         try:
             export_button: Locator = self._show_dialog(page)
             form: Locator = self._form(page, IDS_OF_DIALOG)

@@ -141,7 +141,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
         self._check_sticky_notes_are_warned_of_while_asked_for(IDS_OF_PANEL)
 
     def _check_dropdown_follows_its_switch(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, BARE_PACKAGE)
@@ -175,7 +175,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
         self.assertNotIn("language", export.params)
 
     def _check_choice_is_kept_while_switched_off(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, BARE_PACKAGE)
@@ -202,7 +202,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
         self.assertEqual("fr", export.params.get("language"))
 
     def _check_package_sets_switches_and_dropdowns(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             form: Locator = self._form(page, ids)
@@ -242,7 +242,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
         self.assertEqual("ALL", export.params.get("renderComments"))
 
     def _check_direction_is_not_exported_without_a_role(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, BARE_PACKAGE)
@@ -264,7 +264,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
         self.assertNotIn("linkRoleDirection", export.params)
 
     def _check_role_is_exported_with_its_direction(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, BARE_PACKAGE)
@@ -290,7 +290,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
         self._save_configuration_of_project(PdfExporterFeature.CSS, CSS_OF_PROJECT)
         self._save_configuration_of_project(PdfExporterFeature.HEADER_FOOTER, HEADER_FOOTER_OF_PROJECT)
 
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, BARE_PACKAGE)
@@ -313,7 +313,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
     def _check_configuration_shown_is_exported_where_the_named_one_is_gone(self, ids: str) -> None:
         self._create_style_package(PACKAGE_OF_MISSING_CSS, SETTINGS_OF_PACKAGE_OF_MISSING_CSS)
 
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             self._pick_style_package(page, ids, PACKAGE_OF_MISSING_CSS)
@@ -331,7 +331,7 @@ class PdfExporterExportFormDependentFieldsUiTest(ExportFormUiTestCase):
         self.assertEqual(DEFAULT, export_params.get("css"))
 
     def _check_sticky_notes_are_warned_of_while_asked_for(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             self._show(page, ids)
             self._pick_style_package(page, ids, BARE_PACKAGE)

@@ -66,7 +66,7 @@ class PdfExporterFileNameUiTest(ExportFormUiTestCase):
         self._check_generated_file_name_is_used_when_the_field_is_emptied(IDS_OF_PANEL)
 
     def test_dialog_of_a_live_report_offers_the_file_name_of_the_report_and_saves_the_file_under_it(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(LIVE_REPORT)))
+        page: Page = self._open_page(self._document_path(quote(LIVE_REPORT)))
         try:
             # The button is in the toolbar of the report, which the script of the extension keeps expanded
             export_button: Locator = self._show_dialog(page)
@@ -76,7 +76,7 @@ class PdfExporterFileNameUiTest(ExportFormUiTestCase):
             page.close()
 
     def test_dialog_of_a_wiki_page_offers_the_file_name_of_the_page_and_saves_the_file_under_it(self) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(WIKI_PAGE)))
+        page: Page = self._open_page(self._document_path(quote(WIKI_PAGE)))
         try:
             export_button: Locator = self._show_dialog_of_wiki_page(page)
 
@@ -96,7 +96,7 @@ class PdfExporterFileNameUiTest(ExportFormUiTestCase):
         self.assertEqual(offered, export.file_name)
 
     def _check_generated_file_name_is_offered_and_the_file_saved_under_it(self, ids: str, picture: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             form: Locator = self._form(page, ids)
@@ -115,7 +115,7 @@ class PdfExporterFileNameUiTest(ExportFormUiTestCase):
     def _check_file_name_follows_the_template_of_the_project(self, ids: str) -> None:
         self._save_document_template_of_project(TEMPLATE_OF_PROJECT)
 
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
 
@@ -128,7 +128,7 @@ class PdfExporterFileNameUiTest(ExportFormUiTestCase):
         self.assertEqual(FILE_NAME_BY_TEMPLATE_OF_PROJECT, export.file_name)
 
     def _check_generated_file_name_is_used_when_the_field_is_emptied(self, ids: str) -> None:
-        page: Page = self.ui_browser.open_page(self._document_path(quote(DOCUMENT)))
+        page: Page = self._open_page(self._document_path(quote(DOCUMENT)))
         try:
             export_button: Locator = self._show(page, ids)
             file_name: Locator = self._form(page, ids).locator(f"#{ids}filename")

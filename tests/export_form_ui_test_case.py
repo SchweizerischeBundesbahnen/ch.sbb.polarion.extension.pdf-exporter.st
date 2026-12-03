@@ -49,6 +49,16 @@ IDS_OF_PANEL: str = ""
 STYLE_PACKAGE: str = "Style package:"
 # What the form reports with
 TOAST: str = "[data-sonner-toast]"
+# What Polarion lays over the page while a dialog of its own is shown: nothing under it can be clicked
+GLASS_OF_POLARION_DIALOG: str = ".polarion-ClientDialog-Glass"
+# What the dialogs of Polarion shown on the page say, the glass apart
+TEXT_OF_POLARION_DIALOGS: str = """() => [...document.querySelectorAll('[class*="Dialog"]')]
+    .filter(element => !String(element.getAttribute('class')).includes('Glass') && element.offsetParent !== null)
+    .map(element => element.innerText.trim())
+    .filter(Boolean)
+    .slice(0, 3)
+    .join(' | ')
+    .slice(0, 1000)"""
 
 
 # The rows of the form which are offered for some kinds of items and not for others, by the id of their checkbox
@@ -89,7 +99,27 @@ class Export(NamedTuple):
     file_name: str
 
 
-class ExportFormUiTestCase(UiTestCase, PdfExporterTestCase):  # ty: ignore[invalid-generic-class]
+class PolarionPageTestCase(UiTestCase):
+    """Opens the pages of Polarion for the tests in a browser."""
+
+    def _open_page(self, path: str) -> Page:
+        """Open a page of Polarion, and tell of a dialog of Polarion which is shown over it.
+
+        Such a dialog fails every click on the page with a timeout which names the glass and nothing else.
+        What the dialog says is printed, and a picture of the page is saved to the output folder.
+        """
+        page: Page = self.ui_browser.open_page(path)
+        # Once for a page: the dialog is left as it is, so it would be told of before every click
+        page.add_locator_handler(page.locator(GLASS_OF_POLARION_DIALOG).first, lambda: self._tell_of_polarion_dialog(page), no_wait_after=True, times=1)
+        return page
+
+    def _tell_of_polarion_dialog(self, page: Page) -> None:
+        name: str = f"{self.id().rsplit('.', maxsplit=1)[-1]}_polarion_dialog"
+        page.screenshot(path=self.output_image(name))
+        print(f"Polarion shows a dialog over the page, see {name}.png: {page.evaluate(TEXT_OF_POLARION_DIALOGS)!r}")  # noqa: T201
+
+
+class ExportFormUiTestCase(PolarionPageTestCase, PdfExporterTestCase):  # ty: ignore[invalid-generic-class]
     """What the tests of the export form in a browser share: the two places it is shown in, and an export through it.
 
     The form is in the "Export to PDF" dialog of the toolbar and in the Document Properties sidebar.
