@@ -13,7 +13,7 @@ dependencies = [
     "python-sbb-polarion[ui]",
     "unittest-xml-reporting>=4,<5",
     "ruff==0.17.6",
-    "ty==0.0.113",
+    "ty==0.0.115",
     "types-requests==2.33.0.20261030",
     "tox>=4,<5",
     "pypdf==7.2.0",
