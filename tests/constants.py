@@ -6,6 +6,7 @@ from enum import StrEnum
 class PdfExporterFeature(StrEnum):
     """PDF Exporter feature names for settings management."""
 
+    APPEARANCE = "appearance"
     COVER_PAGE = "cover-page"
     CSS = "css"
     FILENAME_TEMPLATE = "filename-template"
