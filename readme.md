@@ -70,15 +70,24 @@ uv run python tests/run.py --tc_polarion_image_name=polarion:2512 --tc_weasyprin
 
 All parameters can be specified as environment variables.
 
-The UI tests need the toolbar button of the extension, which a new container does not show: Polarion reads
-`scriptInjection.dleEditorHead` from Administration only, and in `polarion.properties` the key carries a prefix. The
-button of a live report and of a wiki page comes with `scriptInjection.mainHead` in the same way. The tests of the
-Webhooks page of the administration are skipped unless `webhooks.enabled` is set. They also need the
-user of the container:
+The UI tests drive the toolbar button of the extension in a browser, so they need the user of the container. From
+14.0 the extension injects that button itself and the `appearance` setting says which toolbars carry one, so no
+`scriptInjection` property is set any more: the suite writes the two options which keep the tools toolbars open to
+the Default Repository itself, and puts back what it found. The cases of the Webhooks page of the administration,
+and the webhook cases, are left out unless `webhooks.enabled` is set:
 ```bash
 export APP_USERNAME=admin APP_PASSWORD=admin
-export TC_POLARION_EXTRA_PROPERTIES='ch.sbb.polarion.extension.pdf-exporter.webhooks.enabled=true;com.siemens.polarion.scriptInjection.dleEditorHead=<script src="/polarion/pdf-exporter/js/dle-toolbar.js"></script>;com.siemens.polarion.scriptInjection.mainHead=<script src="/polarion/pdf-exporter/js/live-reports.js" data-expand-tools="true"></script><script src="/polarion/pdf-exporter/js/classic-wiki.js" data-expand-tools="true"></script>'
+export TC_POLARION_EXTRA_PROPERTIES='ch.sbb.polarion.extension.pdf-exporter.webhooks.enabled=true'
 ```
+
+The webhook cases call a fake webhook of the fake-services extension, which is installed beside the one under
+test. They are left out where that extension is absent:
+```bash
+export TC_ADDITIONAL_BUNDLES=ch.sbb.polarion.extensions:ch.sbb.polarion.extension.fake-services:3.2.0
+```
+
+Polarion calls the webhook itself, so the address stored in the configuration has to be one the server reaches. It
+is `http://localhost` by default; set `WEBHOOK_BASE_URL` for a server which answers elsewhere.
 
 ## 3. PDF Variants Testing with VeraPDF
 

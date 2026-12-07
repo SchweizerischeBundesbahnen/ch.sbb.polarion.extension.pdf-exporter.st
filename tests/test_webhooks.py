@@ -16,11 +16,12 @@ polarion.properties. Without either, no webhook is called at all, which the firs
 from __future__ import annotations
 
 import base64
+import unittest
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
-from tests import pdf_probe
+from tests import pdf_probe, webhook_support
 from tests.constants import PdfExporterFeature
 from tests.pdf_exporter_test_case import PdfExporterTestCase
 from tests.webhook_support import UNREACHABLE_URL, webhook_url
@@ -50,6 +51,27 @@ class PdfExporterWebhookTest(PdfExporterTestCase):
     def setUpClass(cls) -> None:
         super().setUpClass()
         cls.fake_services_api = cls.create_extension_api("fake-services")
+        cls._require_a_prepared_server()
+
+    @classmethod
+    def _require_a_prepared_server(cls) -> None:
+        """Leave the cases out where the server was not prepared for them, and fail where this run prepared it.
+
+        The merge gate installs fake-services and enables the webhooks itself, so a missing piece there is a
+        broken run: a skip would leave a required check green over cases which measured nothing. The nightly
+        run against a long-lived server prepares neither, and leaves them out the way the UI cases do without
+        a user.
+        """
+        missing: str | None = None
+        if not webhook_support.installed(cls.fake_services_api):
+            missing = "the fake-services extension is not installed on this server"
+        elif not cls.extension_api.get_webhooks_status().json()["enabled"]:
+            missing = "the webhooks are not enabled on this server"
+        if missing is None:
+            return
+        if webhook_support.requested_by_the_run():
+            raise RuntimeError(f"the run installed fake-services for these cases, but {missing}")
+        raise unittest.SkipTest(missing)
 
     def setUp(self) -> None:
         super().setUp()
