@@ -32,7 +32,6 @@ from python_sbb_polarion.testing.temp_project import TempProject
 from python_sbb_polarion.testing.testcontainers_helper import TestContainersHelper
 from python_sbb_polarion.util import abs_path, abs_path_str
 
-from tests.container_admin_password import use_generated_admin_password
 from tests.pdf_exporter_test_case import PdfExporterTestCase
 from tests.pdf_variant_support import GROUP_MODULE_PREFIX, GROUP_VARIABLE, group_requested
 
@@ -85,8 +84,6 @@ if requested_modules:
     sys.stderr.write(f"Only the modules of SYSTEM_TEST_MODULES run: {', '.join(sorted(requested_modules))}\n")
 
 testcontainers_helper = TestContainersHelper()
-# Polarion 2612 generates the admin password the harness would otherwise guess; see the module.
-use_generated_admin_password(testcontainers_helper)
 testcontainers_helper.create_test_container_if_required("pdf-exporter")
 
 elibrary = TempProject("elibrary", "E-Library", "pdf_exporter_elibrary_st", abs_path("../test-data/project-template/pdf_exporter_elibrary_st"))
