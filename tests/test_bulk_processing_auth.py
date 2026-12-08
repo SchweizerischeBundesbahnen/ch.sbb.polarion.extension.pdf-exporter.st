@@ -78,7 +78,7 @@ OTHER_NAME_KEY: str = "/tls/bulk-other-name.key"
 class PdfExporterBulkProcessingAuthTest(PdfExporterTestCase):
     """Cases for the API key and the certificates the bulk processing service is reached with."""
 
-    SUITE: ClassVar[str] = BULK_SUITE
+    SUITE: ClassVar[str | None] = BULK_SUITE
 
     @classmethod
     def tearDownClass(cls) -> None:

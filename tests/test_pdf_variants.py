@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 class PdfExporterVariantsTest(PdfExporterTestCase):
     """Test PDF variants validation using VeraPDF"""
 
-    SUITE: ClassVar[str] = VERAPDF
+    SUITE: ClassVar[str | None] = VERAPDF
 
     PRODUCT_SPECIFICATION_LOCATION: str = "Specification/Product Specification"
 

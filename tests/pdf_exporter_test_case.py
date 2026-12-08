@@ -18,7 +18,6 @@ from urllib3.util.retry import Retry
 
 from tests import pdf_probe
 from tests.constants import PDF_RENDER_DPI, SUPPORTED_FEATURES
-from tests.suites import DEFAULT
 from tests.tls_service_support import take_service_logs
 
 
@@ -45,8 +44,9 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
     admin_utility_api: PolarionAdminUtilityApi
     elibrary: TempProject
 
-    # The suite the tests of the class belong to, see suites.py
-    SUITE: ClassVar[str] = DEFAULT
+    # The suite the tests of the class belong to, see suites.py. None leaves it to the kind of the class: ui for one which
+    # drives a browser, default for any other
+    SUITE: ClassVar[str | None] = None
 
     DOCUMENT_LOCATION: str = "Specification/Administration Specification"
 

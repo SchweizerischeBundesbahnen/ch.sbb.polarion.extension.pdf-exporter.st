@@ -22,7 +22,7 @@ class PdfExporterVariantsOfFormulasTest(PdfExporterTestCase):
     PDF/A-1 export leaves the text out, and veraPDF passes both.
     """
 
-    SUITE: ClassVar[str] = VERAPDF
+    SUITE: ClassVar[str | None] = VERAPDF
 
     LOCATION: str = "Testing/formula test"
     SOURCE: str = r"x=\frac{-b\pm\sqrt{\color{Red}{b^2-4ac}}}{2a}"

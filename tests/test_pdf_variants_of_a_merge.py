@@ -41,7 +41,7 @@ MERGE_JOB_TIMEOUT_IN_SEC: int = 100
 class PdfExporterMergeVariantsTest(BulkProcessingTestCase):
     """Each PDF variant of a merge of two documents validated with veraPDF."""
 
-    SUITE: ClassVar[str] = VERAPDF
+    SUITE: ClassVar[str | None] = VERAPDF
 
     # PDF variants this test covers, those of a single export
     PDF_VARIANTS: ClassVar[list[PdfVariant]] = [

@@ -19,7 +19,7 @@ from tests.suites import BULK
 class BulkProcessingTestCase(PdfExporterTestCase):
     """Cases which reach the bulk processing service Polarion names."""
 
-    SUITE: ClassVar[str] = BULK
+    SUITE: ClassVar[str | None] = BULK
 
     @classmethod
     def tearDownClass(cls) -> None:

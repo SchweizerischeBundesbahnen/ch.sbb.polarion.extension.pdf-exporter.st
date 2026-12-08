@@ -76,9 +76,11 @@ env:
   BULK_PROCESSING_REQUIRE_JWT: 'true'
 jobs:
   system-tests:
-    # Two runs, both required checks of ruleset main-requires-status-checks: `system-tests` runs the
-    # suites default and bulk, `system-tests-verapdf` the PDF variant tests. Those validate with veraPDF
-    # and take long, so they run apart. A test class states its suite, see tests/suites.py: the runs
+    # Three runs. `system-tests` runs the suites default and bulk, `system-tests-ui` the tests which drive
+    # Polarion in a browser, `system-tests-verapdf` the PDF variant tests. The browser tests start a browser
+    # per class and the variant tests validate with veraPDF, both take long, so they run apart, each
+    # against a container of its own. `system-tests` and `system-tests-verapdf` are required checks of
+    # ruleset main-requires-status-checks. A test class states its suite, see tests/suites.py: the runs
     # name suites, not modules, and together they name every suite.
     name: system-tests${{ matrix.suffix }}
     strategy:
@@ -87,6 +89,8 @@ jobs:
         include:
           - suffix: ''
             suites: default,bulk
+          - suffix: -ui
+            suites: ui
           - suffix: -verapdf
             suites: verapdf
     # Skip draft PRs (this container suite is expensive); still runs on manual workflow_dispatch.

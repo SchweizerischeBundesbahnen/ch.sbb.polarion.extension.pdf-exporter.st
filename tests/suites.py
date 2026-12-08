@@ -1,14 +1,17 @@
 """The suites of the system tests: which tests a run takes.
 
-A test class states its suite in ``SUITE``, a class which states none belongs to ``default``:
+A test class states its suite in ``SUITE``. A class which states none belongs to ``ui`` where it drives a browser, a
+``UiTestCase``, and to ``default`` otherwise:
 
 * ``default``: the tests which need Polarion and the WeasyPrint service alone.
 * ``bulk``: the tests which need the bulk processing service too.
+* ``ui``: the tests which drive Polarion in a browser. Each class starts a browser container and logs in, so they take
+  long and run apart.
 * ``verapdf``: the PDF variant tests, which validate dozens of exports with veraPDF and take long.
 
 A run names its suites in ``SYSTEM_TEST_SUITE``, separated by commas, or ``all`` for every test. Where it names none,
-it runs ``default``, so a local run needs no bulk processing service and leaves out the long PDF variant tests. CI runs
-``default,bulk`` and ``verapdf`` apart, the nightly run ``all``.
+it runs ``default``, so a local run needs no bulk processing service and no browser and leaves out the long PDF variant
+tests. CI runs ``default,bulk``, ``ui`` and ``verapdf`` apart, the nightly run ``all``.
 
 A test which states a suite of no other name fails the run before it starts, so no run leaves it out unnoticed.
 """
@@ -19,13 +22,16 @@ import os
 import unittest
 from typing import Final
 
+from python_sbb_polarion.testing.ui_test_case import UiTestCase
+
 
 SUITE_VARIABLE: Final = "SYSTEM_TEST_SUITE"
 
 DEFAULT: Final = "default"
 BULK: Final = "bulk"
+UI: Final = "ui"
 VERAPDF: Final = "verapdf"
-SUITES: Final = (DEFAULT, BULK, VERAPDF)
+SUITES: Final = (DEFAULT, BULK, UI, VERAPDF)
 
 # Every suite, as a run names them together
 ALL: Final = "all"
@@ -40,9 +46,11 @@ def requested_suites() -> set[str]:
 
 
 def suite_of(test: unittest.TestCase) -> str:
-    """The suite the class of the test states, ``default`` where it states none. A value which is no name stands as it is
-    written, so it names no suite."""
-    suite: object = getattr(type(test), "SUITE", DEFAULT)
+    """The suite the class of the test states. Where it states none, ``ui`` for a class which drives a browser and
+    ``default`` for any other. A value which is no name stands as it is written, so it names no suite."""
+    suite: object = getattr(type(test), "SUITE", None)
+    if suite is None:
+        return UI if isinstance(test, UiTestCase) else DEFAULT
     return suite if isinstance(suite, str) else repr(suite)
 
 

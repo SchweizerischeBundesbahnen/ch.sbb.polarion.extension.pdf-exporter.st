@@ -47,15 +47,16 @@ uv run python tests/run.py --app_url BASE_POLARION_URL --app_token AUTH_TOKEN
 ```
 
 ### Suites
-Each test class states the suite it belongs to, in `tests/suites.py`:
+Each test class belongs to a suite, in `tests/suites.py`. A class states its suite in `SUITE`; one which states none is in `ui` where it drives a browser (a `UiTestCase`), and in `default` otherwise:
 
 | Suite     | Tests                                                          |
 |-----------|----------------------------------------------------------------|
 | `default` | the tests which need Polarion and the WeasyPrint service alone |
 | `bulk`    | the tests which need the bulk processing service too           |
+| `ui`      | the tests which drive Polarion in a browser                    |
 | `verapdf` | the PDF variant tests, which validate with veraPDF and take long |
 
-`SYSTEM_TEST_SUITE` names the suites of a run, separated by commas, or `all`. A run which names none takes `default`. CI runs `default,bulk` and `verapdf` in two jobs, the nightly Jenkins run `all`. `SYSTEM_TEST_MODULES` narrows a run to the named modules.
+`SYSTEM_TEST_SUITE` names the suites of a run, separated by commas, or `all`. A run which names none takes `default`. CI runs `default,bulk`, `ui` and `verapdf` in three jobs, the nightly Jenkins run `all`. `SYSTEM_TEST_MODULES` narrows a run to the named modules.
 ```
 SYSTEM_TEST_SUITE=default,bulk uv run python tests/run.py --app_url BASE_POLARION_URL --app_token AUTH_TOKEN
 ```
