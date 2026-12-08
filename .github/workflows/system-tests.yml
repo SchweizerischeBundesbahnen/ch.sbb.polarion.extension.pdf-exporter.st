@@ -76,20 +76,23 @@ env:
   BULK_PROCESSING_REQUIRE_JWT: 'true'
 jobs:
   system-tests:
-    # Two runs, both required checks of ruleset main-requires-status-checks: `system-tests` runs the
-    # suite, `system-tests-verapdf` the PDF variant tests. Those validate with veraPDF and take long, so
-    # they run apart (run.py leaves them out unless RUN_PDF_VARIANT_TESTS is set).
+    # Three runs. `system-tests` runs the suites default and bulk, `system-tests-ui` the tests which drive
+    # Polarion in a browser, `system-tests-verapdf` the PDF variant tests. The browser tests start a browser
+    # per class and the variant tests validate with veraPDF, both take long, so they run apart, each
+    # against a container of its own. `system-tests` and `system-tests-verapdf` are required checks of
+    # ruleset main-requires-status-checks. A test class states its suite, see tests/suites.py: the runs
+    # name suites, not modules, and together they name every suite.
     name: system-tests${{ matrix.suffix }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - suffix: ''
-            modules: ''
-            pdf-variants: 'false'
+            suites: default,bulk
+          - suffix: -ui
+            suites: ui
           - suffix: -verapdf
-            modules: test_pdf_variants,test_pdf_variants_of_a_merge,test_pdf_variants_of_formulas
-            pdf-variants: 'true'
+            suites: verapdf
     # Skip draft PRs (this container suite is expensive); still runs on manual workflow_dispatch.
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
@@ -97,14 +100,13 @@ jobs:
       contents: read
     env:
       IO_JFROG_SBB_POLARION_TOKEN: ${{ secrets.IO_JFROG_SBB_POLARION_TOKEN }}
-      # The account the UI cases sign in to Polarion with in a browser, which a token cannot do. It has
-      # to be one the container the harness starts knows. Where the secrets are not handed out, as to
-      # a pull request from a fork, the UI cases are skipped rather than failed
+      # The account the UI cases sign in to Polarion with in a browser, which a token cannot do. In a run of
+      # its own container the harness replaces it with the admin of that container (python-sbb-polarion
+      # 6.0.1), whose password the installer of Polarion 2612 generates
       APP_USERNAME: ${{ secrets.APP_USERNAME }}
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
-      # empty for all modules, see tests/run.py
-      SYSTEM_TEST_MODULES: ${{ matrix.modules }}
-      RUN_PDF_VARIANT_TESTS: ${{ matrix.pdf-variants }}
+      # see tests/suites.py
+      SYSTEM_TEST_SUITE: ${{ matrix.suites }}
     steps:
       - name: 📄 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7

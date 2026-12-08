@@ -44,6 +44,10 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
     admin_utility_api: PolarionAdminUtilityApi
     elibrary: TempProject
 
+    # The suite the tests of the class belong to, see suites.py. None leaves it to the kind of the class: ui for one which
+    # drives a browser, default for any other
+    SUITE: ClassVar[str | None] = None
+
     DOCUMENT_LOCATION: str = "Specification/Administration Specification"
 
     HEADER_FOOTER_WITHOUT_TIMESTAMP: ClassVar[JsonDict] = {
