@@ -19,6 +19,18 @@
                         <enabled>true</enabled>
                     </snapshots>
                 </repository>
+                <repository>
+                    <id>polarion-opensource</id>
+                    <name>sbb.jfrog.io/artifactory/polarion-opensource-mvn</name>
+                    <url>https://sbb.jfrog.io/artifactory/polarion-opensource-mvn</url>
+                    <releases>
+                        <enabled>true</enabled>
+                        <updatePolicy>never</updatePolicy>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
             </repositories>
             <pluginRepositories/>
         </profile>
