@@ -237,8 +237,18 @@ jobs:
               sleep 2
             done' \
             || { echo "the bulk processing service did not become healthy"; docker logs "$BULK_PROCESSING_CONTAINER"; exit 1; }
+      # The harness owns the Polarion container, so the password reset runs beside it rather than
+      # before it: the script waits for the container to appear and writes the password while Polarion
+      # boots. Its failure is reported but does not hide the failure of the suite, which a wrong
+      # password turns into a 401 on the license activation anyway.
       - name: 🧪 Run system tests against Polarion in Docker
-        run: uv run tox -e test
+        run: |
+          bash .github/scripts/force-polarion-admin-password.sh &
+          admin_password_pid=$!
+          status=0
+          uv run tox -e test || status=$?
+          wait "$admin_password_pid" || echo "the admin password of the Polarion container was not reset"
+          exit "$status"
       # The logs of the services go with the reports; the containers replaced during the run left theirs
       # there already (tests/tls_service_support.py). Printed only where the run failed, as a passing run
       # holds the errors the cases provoke on purpose.
