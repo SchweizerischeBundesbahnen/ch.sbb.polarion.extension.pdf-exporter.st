@@ -13,6 +13,7 @@ from python_sbb_polarion.types import MediaType
 from python_sbb_polarion.util import abs_path
 from python_sbb_polarion.util.argparse import get_script_arguments
 
+from tests import appearance_support
 from tests.pdf_exporter_test_case import PdfExporterTestCase
 
 
@@ -37,6 +38,8 @@ MERGE_NOT_OFFERED: str = ".pdf-section:has(#popup-merge-into-single-pdf) { displ
 # The row stays where it is and is not drawn, so the rows around it do not move
 WEBHOOKS_NOT_OFFERED: str = ".property-wrapper:has(#popup-webhooks-checkbox) { visibility: hidden !important; }"
 EXPORT_BUTTON_OF_TOOLBAR: str = "Export to PDF"
+# What the run asks of the `appearance` setting, so the button is reachable on a live report and on a wiki page
+TOOLBARS_KEPT_OPEN: JsonDict = {"liveReportAutoExpandTools": True, "classicWikiAutoExpandTools": True}
 EXPORT_BUTTON_OF_DIALOG: str = "Export"
 # The button of the pdf-exporter section of the Document Properties sidebar
 EXPORT_BUTTON_OF_PANEL: str = "#export-pdf"
@@ -124,6 +127,22 @@ class PolarionPageTestCase(UiTestCase):
         if not (os.environ.get("APP_USERNAME") or arguments.app_username) or not (os.environ.get("APP_PASSWORD") or arguments.app_password):
             raise unittest.SkipTest("the UI tests need a user to log in with: --app_username and --app_password, or APP_USERNAME and APP_PASSWORD")
         super().setUpClass()
+        cls._keep_the_toolbars_open()
+
+    @classmethod
+    def _keep_the_toolbars_open(cls) -> None:
+        """Ask the server to keep the tools toolbars of a live report and of a wiki page open.
+
+        Polarion closes both on every page open, and the button of the extension is injected into them, so a
+        case which clicks it on those pages needs them open. Until 13.14 the scriptInjection properties of the
+        server carried data-expand-tools; now the `appearance` setting does. The Default Repository is left as
+        it was found, since it is the setting every project of the server reads.
+        """
+        api: PolarionPdfExporterApi = cls.create_extension_api("pdf-exporter")
+        before: JsonDict | None = appearance_support.stored(api, appearance_support.GLOBAL_SCOPE)
+        cls.addClassCleanup(appearance_support.put_back, api, appearance_support.GLOBAL_SCOPE, before)
+        content: JsonDict = before if before is not None else appearance_support.defaults(api)
+        appearance_support.save(api, appearance_support.GLOBAL_SCOPE, {**content, **TOOLBARS_KEPT_OPEN})
 
     def _open_page(self, path: str) -> Page:
         """Open a page of Polarion, and take the dialogs of Polarion which are shown over it out of the way.

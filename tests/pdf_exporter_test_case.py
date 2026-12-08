@@ -13,6 +13,8 @@ import pypdf
 from python_sbb_polarion.extensions.pdf_exporter import DocumentType, Orientation, PaperSize, PolarionPdfExporterApi
 from python_sbb_polarion.testing.generic_test_case import GenericTestCase
 from python_sbb_polarion.util import abs_path, abs_path_str
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from tests import pdf_probe
 from tests.constants import PDF_RENDER_DPI, SUPPORTED_FEATURES
@@ -24,10 +26,16 @@ if TYPE_CHECKING:
 
     import numpy as np
     from numpy.typing import NDArray
+    from python_sbb_polarion.core.base import PolarionGenericExtensionApi
     from python_sbb_polarion.extensions.admin_utility import PolarionAdminUtilityApi
     from python_sbb_polarion.testing.temp_project import TempProject
     from python_sbb_polarion.types import JsonDict
     from requests import Response
+
+
+# Retried on the connection alone: status=0 keeps a failure the server answered a failure, and the
+# default allowed methods leave POST out, so no save is sent twice
+DROPPED_CONNECTION_RETRIES: Retry = Retry(total=3, connect=3, read=3, status=0, backoff_factor=0.5)
 
 
 class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
@@ -67,6 +75,21 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
 
         cls.extension_api = cls.create_extension_api("pdf-exporter")
         cls.admin_utility_api = cls.create_extension_api("admin-utility")
+        cls.retry_dropped_connections(cls.extension_api)
+        cls.retry_dropped_connections(cls.admin_utility_api)
+
+    @staticmethod
+    def retry_dropped_connections(api: PolarionGenericExtensionApi) -> None:
+        """Send a request again where the server closed the connection it was to go over.
+
+        Polarion closes a kept connection now and then, and the request which reuses it fails with
+        RemoteDisconnected before it reaches the server. Only that is sent again: a status is never
+        retried, so a server which answers a failure still fails the case, and a method which is not
+        idempotent is left alone, so nothing is applied twice.
+        """
+        adapter: HTTPAdapter = HTTPAdapter(max_retries=DROPPED_CONNECTION_RETRIES)
+        api.polarion_connection.request_session.mount("http://", adapter)
+        api.polarion_connection.request_session.mount("https://", adapter)
 
     @classmethod
     def set_elibrary(cls, elibrary: TempProject) -> None:

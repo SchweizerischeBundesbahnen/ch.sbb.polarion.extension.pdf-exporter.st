@@ -19,6 +19,20 @@
                         <enabled>true</enabled>
                     </snapshots>
                 </repository>
+                <!-- The open source extensions are released here, polarion-mvn holds only their snapshots
+                     up to 13.13.1 and the closed source ones. pdf-exporter and fake-services come from here. -->
+                <repository>
+                    <id>jfrog_io_opensource</id>
+                    <name>sbb.jfrog.io/artifactory/polarion-opensource-mvn</name>
+                    <url>https://sbb.jfrog.io/artifactory/polarion-opensource-mvn</url>
+                    <releases>
+                        <enabled>true</enabled>
+                        <updatePolicy>never</updatePolicy>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
             </repositories>
             <pluginRepositories/>
         </profile>
@@ -26,6 +40,17 @@
     <servers>
         <server>
             <id>jfrog_io</id>
+            <configuration>
+                <httpHeaders>
+                    <property>
+                        <name>X-JFrog-Art-Api</name>
+                        <value>${env.IO_JFROG_SBB_POLARION_TOKEN}</value>
+                    </property>
+                </httpHeaders>
+            </configuration>
+        </server>
+        <server>
+            <id>jfrog_io_opensource</id>
             <configuration>
                 <httpHeaders>
                     <property>
