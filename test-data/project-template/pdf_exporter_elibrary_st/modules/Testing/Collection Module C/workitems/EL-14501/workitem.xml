@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<work-item>
+    <field id="author">admin</field>
+    <field id="created">2026-11-18 08:00:00.000 +0000</field>
+    <field id="description" text-type="text/html">A work item which links to one of each of the two other documents</field>
+    <field id="linkedWorkItems">
+        <list>
+            <struct>
+                <item id="role">relates_to</item>
+                <item id="workItem">EL-14497</item>
+            </struct>
+            <struct>
+                <item id="role">relates_to</item>
+                <item id="workItem">EL-14499</item>
+            </struct>
+        </list>
+    </field>
+    <field id="previousStatus">draft</field>
+    <field id="priority">50.0</field>
+    <field id="reqType" type="enum:reqtype">other</field>
+    <field id="severity">should_have</field>
+    <field id="status">draft</field>
+    <field id="title">Work Item with links</field>
+    <field id="type">requirement</field>
+</work-item>

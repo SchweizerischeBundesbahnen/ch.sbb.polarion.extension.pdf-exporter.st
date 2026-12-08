@@ -1,18 +1,22 @@
 from __future__ import annotations
 
+import io
 import pathlib
 import sys
 import unittest
 from contextlib import contextmanager
 from http import HTTPStatus
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import cv2
-import fitz
+import pypdf
 from python_sbb_polarion.extensions.pdf_exporter import DocumentType, Orientation, PaperSize, PolarionPdfExporterApi
 from python_sbb_polarion.testing.generic_test_case import GenericTestCase
 from python_sbb_polarion.util import abs_path, abs_path_str
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
+from tests import pdf_probe
 from tests.constants import PDF_RENDER_DPI, SUPPORTED_FEATURES
 from tests.suites import DEFAULT
 from tests.tls_service_support import take_service_logs
@@ -23,10 +27,16 @@ if TYPE_CHECKING:
 
     import numpy as np
     from numpy.typing import NDArray
+    from python_sbb_polarion.core.base import PolarionGenericExtensionApi
     from python_sbb_polarion.extensions.admin_utility import PolarionAdminUtilityApi
     from python_sbb_polarion.testing.temp_project import TempProject
     from python_sbb_polarion.types import JsonDict
     from requests import Response
+
+
+# Retried on the connection alone: status=0 keeps a failure the server answered a failure, and the
+# default allowed methods leave POST out, so no save is sent twice
+DROPPED_CONNECTION_RETRIES: Retry = Retry(total=3, connect=3, read=3, status=0, backoff_factor=0.5)
 
 
 class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
@@ -69,6 +79,21 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
 
         cls.extension_api = cls.create_extension_api("pdf-exporter")
         cls.admin_utility_api = cls.create_extension_api("admin-utility")
+        cls.retry_dropped_connections(cls.extension_api)
+        cls.retry_dropped_connections(cls.admin_utility_api)
+
+    @staticmethod
+    def retry_dropped_connections(api: PolarionGenericExtensionApi) -> None:
+        """Send a request again where the server closed the connection it was to go over.
+
+        Polarion closes a kept connection now and then, and the request which reuses it fails with
+        RemoteDisconnected before it reaches the server. Only that is sent again: a status is never
+        retried, so a server which answers a failure still fails the case, and a method which is not
+        idempotent is left alone, so nothing is applied twice.
+        """
+        adapter: HTTPAdapter = HTTPAdapter(max_retries=DROPPED_CONNECTION_RETRIES)
+        api.polarion_connection.request_session.mount("http://", adapter)
+        api.polarion_connection.request_session.mount("https://", adapter)
 
     @classmethod
     def set_elibrary(cls, elibrary: TempProject) -> None:
@@ -127,18 +152,13 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
             return content
 
     def _pdf_to_png(self, pdf_bytes: bytes, custom_prefix: str, output_folder: str) -> int:
-        pdf_document: fitz.Document = fitz.open(stream=pdf_bytes, filetype="pdf")  # type: ignore[no-any-unimported]
-
         page_numbers: int = 0
-        for page_index in range(len(pdf_document)):
-            page_number: int = page_index + 1
-            page: fitz.Page = pdf_document[page_index]  # type: ignore[no-any-unimported]
-            pix: fitz.Pixmap = page.get_pixmap(dpi=PDF_RENDER_DPI)  # type: ignore[no-any-unimported]
-            output_file: str = f"{output_folder}/{custom_prefix}_page_{page_number}.png"
-            pix.save(output_file)
-            page_numbers += 1
-
-        pdf_document.close()
+        with pdf_probe.open_pdf(pdf_bytes) as pdf_document:
+            for page_index, page in enumerate(pdf_document):
+                page_number: int = page_index + 1
+                output_file: pathlib.Path = pathlib.Path(output_folder) / f"{custom_prefix}_page_{page_number}.png"
+                output_file.write_bytes(pdf_probe.render_png(page, PDF_RENDER_DPI))
+                page_numbers += 1
         return page_numbers
 
     def _create_ignore_mask(self, ignore_regions: list[tuple[int, int, int, int]], height: int, width: int) -> NDArray[np.uint8]:
@@ -200,7 +220,7 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
 
         updated_mask: NDArray[np.uint8] = np.asarray(cv2.bitwise_and(mask, cv2.bitwise_not(ignore_mask)), dtype=np.uint8)
         # Also zero out color diff in ignored areas (for diff visualization)
-        inv: NDArray[np.uint8] = cv2.bitwise_not(ignore_mask)  # type: ignore[assignment]
+        inv: NDArray[np.uint8] = cv2.bitwise_not(ignore_mask)  # ty: ignore[invalid-assignment]
         if diff.ndim == 3:
             updated_diff: NDArray[np.uint8] = np.asarray(cv2.bitwise_and(diff, diff, mask=inv), dtype=np.uint8)
         else:
@@ -220,8 +240,8 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
         Returns:
             Tuple of (number of different pixels, diff image array)
         """
-        img1: NDArray[np.uint8] = cv2.imread(image1_path)  # type: ignore[assignment]
-        img2: NDArray[np.uint8] = cv2.imread(image2_path)  # type: ignore[assignment]
+        img1: NDArray[np.uint8] = cv2.imread(image1_path)  # ty: ignore[invalid-assignment]
+        img2: NDArray[np.uint8] = cv2.imread(image2_path)  # ty: ignore[invalid-assignment]
 
         if img1 is None or img2 is None:
             raise AssertionError(f"Failed to read images: '{image1_path}' or '{image2_path}'")
@@ -232,15 +252,15 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
 
         import numpy as np
 
-        diff_raw: NDArray[np.uint8] = cv2.absdiff(img1, img2)  # type: ignore[assignment]
+        diff_raw: NDArray[np.uint8] = cv2.absdiff(img1, img2)  # ty: ignore[invalid-assignment]
 
         # Convert to grayscale for thresholding
-        gray_diff: NDArray[np.uint8] = cv2.cvtColor(diff_raw, cv2.COLOR_BGR2GRAY) if len(diff_raw.shape) == 3 else diff_raw  # type: ignore[assignment]
+        gray_diff: NDArray[np.uint8] = cv2.cvtColor(diff_raw, cv2.COLOR_BGR2GRAY) if len(diff_raw.shape) == 3 else diff_raw  # ty: ignore[invalid-assignment]
 
         tolerance: int = 10
         _: float
         mask_raw: NDArray[np.uint8]
-        _, mask_raw = cv2.threshold(gray_diff, tolerance, 255, cv2.THRESH_BINARY)  # type: ignore[assignment]
+        _, mask_raw = cv2.threshold(gray_diff, tolerance, 255, cv2.THRESH_BINARY)  # ty: ignore[invalid-assignment]
 
         # Ensure proper types
         mask: NDArray[np.uint8] = np.asarray(mask_raw, dtype=np.uint8)
@@ -430,16 +450,32 @@ class PdfExporterTestCase(GenericTestCase[PolarionPdfExporterApi]):
         api.polarion_connection.set_print_error(True)
         return response
 
+    def _text_in_color(self, pdf: bytes, color: tuple[float, ...]) -> str:
+        """The text the PDF draws in a fill color, its pieces joined by a line break."""
+        pieces: list[str] = []
+        fill: list[tuple[float, ...] | None] = [None]
+
+        def before(operator: bytes, operands: list[Any], _cm: Any, _tm: Any) -> None:
+            if operator == b"rg":
+                fill[0] = tuple(round(float(operand), 3) for operand in operands)
+
+        def text(piece: str, _cm: Any, _tm: Any, _font: Any, _size: Any) -> None:
+            if fill[0] == color:
+                pieces.append(piece)
+
+        for page in pypdf.PdfReader(io.BytesIO(pdf)).pages:
+            page.extract_text(visitor_operand_before=before, visitor_text=text)
+        return "\n".join(pieces)
+
     def _is_rightmost_column_white(self, file_name: str) -> bool:
         file_path: pathlib.Path = pathlib.Path(self._get_output_folder()) / file_name
-        img: NDArray[np.uint8] = cv2.imread(str(file_path), cv2.IMREAD_GRAYSCALE)  # type: ignore[assignment]
+        img: NDArray[np.uint8] = cv2.imread(str(file_path), cv2.IMREAD_GRAYSCALE)  # ty: ignore[invalid-assignment]
         return img is not None and all(img[:, -1] == 255)
 
     def convert_pdf_to_png_first_page(self, pdf_bytes: bytes, file_name: str) -> None:
         output_file: pathlib.Path = pathlib.Path(self._get_output_folder()) / file_name
-        pdf_document: fitz.Document = fitz.open(stream=pdf_bytes, filetype="pdf")  # type: ignore[no-any-unimported]
-        pdf_document[0].get_pixmap(dpi=PDF_RENDER_DPI).save(str(output_file))
-        pdf_document.close()
+        with pdf_probe.open_pdf(pdf_bytes) as pdf_document:
+            output_file.write_bytes(pdf_probe.render_png(pdf_document[0], PDF_RENDER_DPI))
 
 
 def _problems(result: unittest.TestResult | None) -> int:

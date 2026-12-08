@@ -26,6 +26,14 @@ In this mode, the tests will be executed against running Polarion server specifi
 |-----------|---------------|---------------------------------|--------------------------------------|
 | app_url   | -             | yes                             | Base URL of external Polarion server |
 | app_token | -             | yes                             | Authentication token                 |
+| app_username | -          | for UI tests                    | Polarion user for the browser login  |
+| app_password | -          | for UI tests                    | Password of `app_username`           |
+
+The UI tests (`test_collection_ui.py`) open Polarion pages in a browser, which runs in a Docker container, and export through
+the "Export to PDF" dialog, the Document Properties sidebar and the bulk export widget. They compare the pages of the files the
+browser saved with the images in `test-data/expected`. A run which names no user skips them.
+They compare pictures of the dialogs and of the sidebar with the images there too. To replace those, run the tests with the
+environment variable `UPDATE_SNAPSHOTS=1`, then check the new images.
 
 ### IntelliJ
 - install Python plugin
@@ -76,6 +84,25 @@ uv run python tests/run.py --tc_polarion_image_name=polarion:2512 --tc_weasyprin
 | tc_admin_utility_version         | 1.8.0         | no                            | Version of admin-utility extension used to initialize polarion instance and prepare test data                                                  |
 
 All parameters can be specified as environment variables.
+
+The UI tests drive the toolbar button of the extension in a browser, so they need the user of the container. From
+14.0 the extension injects that button itself and the `appearance` setting says which toolbars carry one, so no
+`scriptInjection` property is set any more: the suite writes the two options which keep the tools toolbars open to
+the Default Repository itself, and puts back what it found. The cases of the Webhooks page of the administration,
+and the webhook cases, are left out unless `webhooks.enabled` is set:
+```bash
+export APP_USERNAME=admin APP_PASSWORD=admin
+export TC_POLARION_EXTRA_PROPERTIES='ch.sbb.polarion.extension.pdf-exporter.webhooks.enabled=true'
+```
+
+The webhook cases call a fake webhook of the fake-services extension, which is installed beside the one under
+test. They are left out where that extension is absent:
+```bash
+export TC_ADDITIONAL_BUNDLES=ch.sbb.polarion.extensions:ch.sbb.polarion.extension.fake-services:3.2.0
+```
+
+Polarion calls the webhook itself, so the address stored in the configuration has to be one the server reaches. It
+is `http://localhost` by default; set `WEBHOOK_BASE_URL` for a server which answers elsewhere.
 
 ## 3. PDF Variants Testing with VeraPDF
 

@@ -64,7 +64,8 @@ pipeline {
                     steps {
                         withCredentials([
                             string(credentialsId: 'POLARION-system-test-url', variable: 'POLARION_BASE_URL'),
-                            string(credentialsId: 'POLARION-system-test-token', variable: 'AUTH_TOKEN')
+                            string(credentialsId: 'POLARION-system-test-token', variable: 'AUTH_TOKEN'),
+                            usernamePassword(credentialsId: 'POLARION-system-test-password', usernameVariable: 'APP_USERNAME', passwordVariable: 'APP_PASSWORD')
                         ]) {
                             sh '''
                                 export PATH="$HOME/.local/bin:$PATH"

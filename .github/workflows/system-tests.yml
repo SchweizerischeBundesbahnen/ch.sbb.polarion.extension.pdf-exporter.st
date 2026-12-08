@@ -19,11 +19,17 @@ concurrency:
 env:
   JAVA_VERSION: '21'
   JAVA_DISTRIBUTION: temurin
-  TC_EXTENSION_VERSION: 13.12.1-SNAPSHOT
-  TC_ADMIN_UTILITY_VERSION: 5.0.0
-  TC_TEST_DATA_VERSION: 5.1.0
+  TC_EXTENSION_VERSION: 14.0.1-SNAPSHOT
+  TC_ADMIN_UTILITY_VERSION: 6.0.0
+  TC_TEST_DATA_VERSION: 6.0.0
+  # The webhook cases point the exporter at the fake webhook of the fake-services extension, so that
+  # extension is installed beside the others. 4.0.0 is the first version built against Polarion 2612;
+  # it carries the same /api/webhook paths as 3.2.0, which a 2612 server does not load.
+  TC_ADDITIONAL_BUNDLES: ch.sbb.polarion.extensions:ch.sbb.polarion.extension.fake-services:4.0.0
   TC_WEASYPRINT_SERVICE_IMAGE_NAME: ghcr.io/schweizerischebundesbahnen/weasyprint-service:70.0.8
-  TC_POLARION_IMAGE_NAME: sbb.jfrog.io/polarion-docker/polarion/polarion:2606-0
+  # 14.0 builds against Polarion 2612 through the generic parent, and a 2606 server does not load it:
+  # its REST paths are then answered by Polarion's own page and every case fails in setUp
+  TC_POLARION_IMAGE_NAME: sbb.jfrog.io/polarion-docker/polarion/polarion:2612-0
   # The suite runs against the service the way it is deployed: TLS, with an API key. The service is
   # started here rather than by the harness, so it can be given a certificate and a key, and Polarion
   # joins its network to reach it under the name the certificate carries.
@@ -33,9 +39,14 @@ env:
   # ';'-separated; the secret names match WEASYPRINT_API_KEY_SECRET and BULK_PROCESSING_API_KEY_SECRET below.
   # The address of the bulk processing service is named here too: the harness hands it to Polarion as
   # BULK_PROCESSING_SERVICE_ENDPOINT, which the image turns into the property only where its
-  # polarion.properties carries a placeholder for it, and polarion:2606-0 carries none. The value
-  # matches TC_BULK_PROCESSING_SERVICE_URL below
-  TC_POLARION_EXTRA_PROPERTIES: ch.sbb.polarion.extension.pdf-exporter.weasyprint.apiKeySecret=weasyprint.api.key;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.service=https://bulk.system-tests:9070;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.apiKeySecret=bulk.processing.api.key
+  # polarion.properties carries a placeholder for it, and the Polarion image carries none. The value
+  # matches TC_BULK_PROCESSING_SERVICE_URL below.
+  # The last one lets the Webhooks page of the administration list and save webhooks, which the UI
+  # cases of that page do. Without it the page says the webhooks are not enabled, and those cases are skipped.
+  # No scriptInjection property is set here. From 14.0.0 the extension injects its toolbar buttons
+  # itself, and the scripts those properties named are gone, so a line left behind only asks for a 404.
+  # Which buttons are shown is the `appearance` setting, whose defaults turn all three on
+  TC_POLARION_EXTRA_PROPERTIES: ch.sbb.polarion.extension.pdf-exporter.weasyprint.apiKeySecret=weasyprint.api.key;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.service=https://bulk.system-tests:9070;ch.sbb.polarion.extension.pdf-exporter.bulk.processing.apiKeySecret=bulk.processing.api.key;ch.sbb.polarion.extension.pdf-exporter.webhooks.enabled=true
   # the same name, used below to seed the key into that secret. The two literals sit together so an
   # edit to one is made looking at the other
   WEASYPRINT_API_KEY_SECRET: weasyprint.api.key
@@ -85,6 +96,11 @@ jobs:
       contents: read
     env:
       IO_JFROG_SBB_POLARION_TOKEN: ${{ secrets.IO_JFROG_SBB_POLARION_TOKEN }}
+      # The account the UI cases sign in to Polarion with in a browser, which a token cannot do. In a run of
+      # its own container the harness replaces it with the admin of that container (python-sbb-polarion
+      # 6.0.1), whose password the installer of Polarion 2612 generates
+      APP_USERNAME: ${{ secrets.APP_USERNAME }}
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
       # see tests/suites.py
       SYSTEM_TEST_SUITE: ${{ matrix.suites }}
     steps:
@@ -97,11 +113,11 @@ jobs:
         with:
           python-version-file: .tool-versions
       - name: 🧱 Install uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e  # v10.3.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: true
       - name: ☕ Set up JDK and Maven
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad  # v6.1.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
         with:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
           java-version: ${{ env.JAVA_VERSION }}
@@ -230,12 +246,24 @@ jobs:
           mkdir -p test-data/output/service-logs
           docker logs "$WEASYPRINT_CONTAINER" > test-data/output/service-logs/weasyprint-service.log 2>&1 || true
           docker logs "$BULK_PROCESSING_CONTAINER" > test-data/output/service-logs/bulk-processing-service.log 2>&1 || true
+          # The harness names the Polarion container itself, so it is found by the image it runs, the way
+          # the password script finds it. Stopped containers are included: a run which fails in the setup
+          # leaves it behind, and one which fails later has had it torn down
+          polarion_container="$(docker ps -a --filter "ancestor=$TC_POLARION_IMAGE_NAME" --format '{{.ID}}' | head -n 1)"
+          if [ -n "$polarion_container" ]; then
+              docker logs "$polarion_container" > test-data/output/service-logs/polarion.log 2>&1 || true
+          fi
       - name: 🧾 WeasyPrint service log
         if: failure()
         run: cat test-data/output/service-logs/weasyprint-service.log
       - name: 🧾 Bulk processing service log
         if: failure()
         run: cat test-data/output/service-logs/bulk-processing-service.log
+      # Polarion answering 503 for the whole startup timeout says nothing on its own; what it wrote
+      # while it booted says why it never finished
+      - name: 🧾 Polarion log
+        if: failure()
+        run: tail -n 400 test-data/output/service-logs/polarion.log || true
       - name: 📤 Upload test reports and generated/diff artifacts
         # Always upload so failures can be diagnosed: the output folder contains the generated
         # PDFs, the rendered page PNGs and the *_diff.png images highlighting visual mismatches.
