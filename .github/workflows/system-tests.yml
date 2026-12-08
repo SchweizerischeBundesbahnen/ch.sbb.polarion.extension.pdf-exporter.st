@@ -79,8 +79,8 @@ jobs:
     # Three runs. `system-tests` runs the suites default and bulk, `system-tests-ui` the tests which drive
     # Polarion in a browser, `system-tests-verapdf` the PDF variant tests. The browser tests start a browser
     # per class and the variant tests validate with veraPDF, both take long, so they run apart, each
-    # against a container of its own. `system-tests` and `system-tests-verapdf` are required checks of
-    # ruleset main-requires-status-checks. A test class states its suite, see tests/suites.py: the runs
+    # against a container of its own. All three are required checks of ruleset
+    # main-requires-status-checks. A test class states its suite, see tests/suites.py: the runs
     # name suites, not modules, and together they name every suite.
     name: system-tests${{ matrix.suffix }}
     strategy:
