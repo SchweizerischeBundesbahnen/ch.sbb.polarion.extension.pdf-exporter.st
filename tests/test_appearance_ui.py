@@ -56,8 +56,10 @@ LIVE_REPORT_BUTTON: str = "#pdf-exporter-rp-toolbar-injected"
 WIKI_BUTTON: str = "#pdf-exporter-wiki-toolbar-injected"
 
 # Polarion's own toolbar of a document, which the button is injected into. It is there without the button,
-# so it says the page has rendered and an absent button is the setting rather than a page still loading
-DLE_TOOLBAR: str = ".dleToolBarTable"
+# so it says the page has rendered and an absent button is the setting rather than a page still loading.
+# Not the dleToolBarTable class: that one belongs to the toolbar engine, so a server which carries only
+# this extension has none of it once the button is off, and the wait would be for something never drawn
+DLE_TOOLBAR: str = ".polarion-dle-ToolbarPanel"
 # Polarion's control which opens the tools toolbar of a live report. Polarion removes it once the toolbar is open
 EXPAND_TOOLS: str = ".polarion-rpe-expandTools"
 # A native button of the wiki toolbar. It is in the markup whether the menubar is open or closed, so it says
