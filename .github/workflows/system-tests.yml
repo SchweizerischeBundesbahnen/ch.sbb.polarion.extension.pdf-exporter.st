@@ -258,12 +258,24 @@ jobs:
           mkdir -p test-data/output/service-logs
           docker logs "$WEASYPRINT_CONTAINER" > test-data/output/service-logs/weasyprint-service.log 2>&1 || true
           docker logs "$BULK_PROCESSING_CONTAINER" > test-data/output/service-logs/bulk-processing-service.log 2>&1 || true
+          # The harness names the Polarion container itself, so it is found by the image it runs, the way
+          # the password script finds it. Stopped containers are included: a run which fails in the setup
+          # leaves it behind, and one which fails later has had it torn down
+          polarion_container="$(docker ps -a --filter "ancestor=$TC_POLARION_IMAGE_NAME" --format '{{.ID}}' | head -n 1)"
+          if [ -n "$polarion_container" ]; then
+              docker logs "$polarion_container" > test-data/output/service-logs/polarion.log 2>&1 || true
+          fi
       - name: 🧾 WeasyPrint service log
         if: failure()
         run: cat test-data/output/service-logs/weasyprint-service.log
       - name: 🧾 Bulk processing service log
         if: failure()
         run: cat test-data/output/service-logs/bulk-processing-service.log
+      # Polarion answering 503 for the whole startup timeout says nothing on its own; what it wrote
+      # while it booted says why it never finished
+      - name: 🧾 Polarion log
+        if: failure()
+        run: tail -n 400 test-data/output/service-logs/polarion.log || true
       - name: 📤 Upload test reports and generated/diff artifacts
         # Always upload so failures can be diagnosed: the output folder contains the generated
         # PDFs, the rendered page PNGs and the *_diff.png images highlighting visual mismatches.
