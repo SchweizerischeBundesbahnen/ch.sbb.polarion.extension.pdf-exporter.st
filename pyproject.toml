@@ -16,7 +16,7 @@ dependencies = [
     "ty==1.2.0",
     "types-requests==2.33.0.20261030",
     "tox>=4,<5",
-    "pypdf==7.2.0",
+    "pypdf==7.3.0",
     "opencv-python-headless==5.1.0.95",
     "testcontainers==4.15.0",
     "pypdfium2==5.15.2",
