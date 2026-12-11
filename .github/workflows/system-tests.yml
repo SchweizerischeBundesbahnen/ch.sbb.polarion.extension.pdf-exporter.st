@@ -19,13 +19,14 @@ concurrency:
 env:
   JAVA_VERSION: '21'
   JAVA_DISTRIBUTION: temurin
-  TC_EXTENSION_VERSION: 14.0.1-SNAPSHOT
+  TC_EXTENSION_VERSION: 14.1.1-SNAPSHOT
   TC_ADMIN_UTILITY_VERSION: 6.0.0
   TC_TEST_DATA_VERSION: 6.0.0
   # The webhook cases point the exporter at the fake webhook of the fake-services extension, so that
   # extension is installed beside the others. 4.0.0 is the first version built against Polarion 2612;
   # it carries the same /api/webhook paths as 3.2.0, which a 2612 server does not load.
-  TC_ADDITIONAL_BUNDLES: ch.sbb.polarion.extensions:ch.sbb.polarion.extension.fake-services:4.0.0
+  # The Velocity 2 cases need api-extender, which renders the {velocityV2} regions.
+  TC_ADDITIONAL_BUNDLES: ch.sbb.polarion.extensions:ch.sbb.polarion.extension.fake-services:4.0.0,ch.sbb.polarion.extensions:ch.sbb.polarion.extension.api-extender:6.0.0
   TC_WEASYPRINT_SERVICE_IMAGE_NAME: ghcr.io/schweizerischebundesbahnen/weasyprint-service:70.0.8
   # 14.0 builds against Polarion 2612 through the generic parent, and a 2606 server does not load it:
   # its REST paths are then answered by Polarion's own page and every case fails in setUp

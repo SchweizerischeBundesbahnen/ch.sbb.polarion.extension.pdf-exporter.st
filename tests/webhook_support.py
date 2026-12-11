@@ -16,15 +16,13 @@ server prepares neither and leaves the cases out.
 from __future__ import annotations
 
 import os
-from http import HTTPStatus
 from typing import TYPE_CHECKING
 
-from python_sbb_polarion.types import Header, MediaType
+from tests import extension_support
 
 
 if TYPE_CHECKING:
-    from python_sbb_polarion.core.base import PolarionGenericExtensionApi, PolarionRestApiConnection
-    from requests import Response
+    from python_sbb_polarion.core.base import PolarionGenericExtensionApi
 
 
 DEFAULT_BASE_URL = "http://localhost"
@@ -47,23 +45,10 @@ FAKE_SERVICES_BUNDLE = "ch.sbb.polarion.extension.fake-services"
 
 
 def installed(fake_services_api: PolarionGenericExtensionApi) -> bool:
-    """Whether the fake-services extension answers on this server.
-
-    Polarion answers the path of an extension which is not installed itself, with a page of its own and
-    HTTP 200, so the status says nothing. What tells the two apart is the content type: the version of an
-    extension which is there is JSON, and the page of one which is not is HTML.
-    """
-    connection: PolarionRestApiConnection = fake_services_api.polarion_connection
-    connection.set_print_error(False)
-    try:
-        response: Response = fake_services_api.get_version()
-    except OSError:
-        return False
-    finally:
-        connection.set_print_error(True)
-    return response.status_code == HTTPStatus.OK and MediaType.JSON in response.headers.get(Header.CONTENT_TYPE, "")
+    """Whether the fake-services extension answers on this server."""
+    return extension_support.installed(fake_services_api)
 
 
 def requested_by_the_run() -> bool:
     """Whether this run installed fake-services, so a server without it is a broken run rather than one to skip."""
-    return FAKE_SERVICES_BUNDLE in os.environ.get("TC_ADDITIONAL_BUNDLES", "")
+    return extension_support.requested_by_the_run(FAKE_SERVICES_BUNDLE)
