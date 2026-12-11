@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rich-page>
+    <field id="author">admin</field>
+    <field id="created">2026-12-11 12:00:00.000 +0100</field>
+    <field id="homePageContent" text-type="text/html"><![CDATA[<div class="polarion-rp-column" style="width: 100%;">
+  <h1 id="polarion_hardcoded_0">Velocity 2 Regions</h1>
+  <div id="polarion_client1" class="polarion-rp-widget-part" data-widget="com.polarion.scriptBlock">
+    <span class="polarion-rp-widget-parameters">
+      <sub id="script">
+        <sub id="script" style="white-space:pre;">&lt;h2&gt;Velocity 2 regions in a Script - Block widget&lt;/h2&gt;
+{velocityV2}
+#set($list = ["first", "second"])
+#set($map = {"color": "red"})
+#set($key = "shape")
+#set($map[$key] = "round")
+#macro(box)&lt;b&gt;($bodyContent)&lt;/b&gt;#end
+#macro(greet $name='World')Hello $name#end
+&lt;p&gt;1. List get: $list.get(0)&lt;/p&gt;
+&lt;p&gt;2. List index: $list[0]&lt;/p&gt;
+&lt;p&gt;3. Map literal: $map.color&lt;/p&gt;
+&lt;p&gt;4. Map index: $map['color']&lt;/p&gt;
+&lt;p&gt;5. Index in a method argument: $list.get(0).concat($list[1])&lt;/p&gt;
+&lt;p&gt;6. Set by index: $map.shape&lt;/p&gt;
+&lt;p&gt;7. Block macro: #@box()inside#end&lt;/p&gt;
+&lt;p&gt;8. Macro default parameter: #greet(), #greet('Ann')&lt;/p&gt;
+{velocityV2}</sub>
+      </sub>
+    </span>
+  </div>
+  <div id="polarion_client2" class="polarion-rp-widget-part" data-widget="ch.sbb.polarion.extension.api_extender.widgets.scriptBlockVelocity2">
+    <span class="polarion-rp-widget-parameters">
+      <sub id="script">
+        <sub id="script" style="white-space:pre;">&lt;h2&gt;Script - Block Velocity V2 widget&lt;/h2&gt;
+#set($list = ["first", "second"])
+#set($map = {"color": "red"})
+#set($key = "shape")
+#set($map[$key] = "round")
+#macro(box)&lt;b&gt;($bodyContent)&lt;/b&gt;#end
+#macro(greet $name='World')Hello $name#end
+&lt;p&gt;1. List get: $list.get(0)&lt;/p&gt;
+&lt;p&gt;2. List index: $list[0]&lt;/p&gt;
+&lt;p&gt;3. Map literal: $map.color&lt;/p&gt;
+&lt;p&gt;4. Map index: $map['color']&lt;/p&gt;
+&lt;p&gt;5. Index in a method argument: $list.get(0).concat($list[1])&lt;/p&gt;
+&lt;p&gt;6. Set by index: $map.shape&lt;/p&gt;
+&lt;p&gt;7. Block macro: #@box()inside#end&lt;/p&gt;
+&lt;p&gt;8. Macro default parameter: #greet(), #greet('Ann')&lt;/p&gt;</sub>
+      </sub>
+    </span>
+  </div>
+</div>
+<div class="polarion-rp-row-separator"></div>]]></field>
+    <field id="title">Velocity 2 Regions</field>
+</rich-page>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module>
+    <field id="author">admin</field>
+    <field id="created">2026-12-11 12:00:00.000 +0100</field>
+    <field id="homePageContent" text-type="text/html"><![CDATA[<p id="polarion_1"></p><div id="polarion_editor_html_block1" class="polarion-dle-wiki-block">
+  <div id="polarion_editor_html_block_content" contentEditable="false"></div><pre id="polarion_editor_html_block_source" class="polarion-dle-wiki-block-source" contentEditable="false">&lt;h2&gt;Velocity 2 regions in a Wiki Content block&lt;/h2&gt;
+{velocityV2}
+#set($list = ["first", "second"])
+#set($map = {"color": "red"})
+#set($key = "shape")
+#set($map[$key] = "round")
+#macro(box)&lt;b&gt;($bodyContent)&lt;/b&gt;#end
+#macro(greet $name='World')Hello $name#end
+&lt;p&gt;1. List get: $list.get(0)&lt;/p&gt;
+&lt;p&gt;2. List index: $list[0]&lt;/p&gt;
+&lt;p&gt;3. Map literal: $map.color&lt;/p&gt;
+&lt;p&gt;4. Map index: $map['color']&lt;/p&gt;
+&lt;p&gt;5. Index in a method argument: $list.get(0).concat($list[1])&lt;/p&gt;
+&lt;p&gt;6. Set by index: $map.shape&lt;/p&gt;
+&lt;p&gt;7. Block macro: #@box()inside#end&lt;/p&gt;
+&lt;p&gt;8. Macro default parameter: #greet(), #greet('Ann')&lt;/p&gt;
+{velocityV2}</pre>
+</div><p id="polarion_2"></p>]]></field>
+    <field id="status">draft</field>
+    <field id="title">Velocity 2 Regions</field>
+    <field id="type">generic</field>
+</module>

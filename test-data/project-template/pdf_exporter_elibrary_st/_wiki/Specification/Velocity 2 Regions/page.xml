@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wiki-page>
+<author>admin</author>
+<created>20261211120000</created>
+<title>Velocity 2 Regions</title>
+<type>content</type>
+<content><![CDATA[{pre}
+<h2>Velocity 2 regions in a Classic Wiki Page</h2>
+{velocityV2}
+#set($list = ["first", "second"])
+#set($map = {"color": "red"})
+#set($key = "shape")
+#set($map[$key] = "round")
+#macro(box)<b>($bodyContent)</b>#end
+#macro(greet $name='World')Hello $name#end
+<p>1. List get: $list.get(0)</p>
+<p>2. List index: $list[0]</p>
+<p>3. Map literal: $map.color</p>
+<p>4. Map index: $map['color']</p>
+<p>5. Index in a method argument: $list.get(0).concat($list[1])</p>
+<p>6. Set by index: $map.shape</p>
+<p>7. Block macro: #@box()inside#end</p>
+<p>8. Macro default parameter: #greet(), #greet('Ann')</p>
+<p>9. parseContent of evaluated text: $xwiki.parseContent("#set($pm = {'c': 'blue'})$pm.c")</p>
+{velocityV2}
+<p>10. Region inside the text of parseContent: $xwiki.parseContent("{velocityV2}#set($pm = {'c': 'green'})$pm.c{velocityV2}")</p>
+{/pre}]]></content>
+</wiki-page>
