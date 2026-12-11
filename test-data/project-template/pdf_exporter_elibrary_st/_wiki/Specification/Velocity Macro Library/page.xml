@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wiki-page>
+<author>admin</author>
+<created>20261211120000</created>
+<title>Velocity Macro Library</title>
+<type>content</type>
+<content><![CDATA[{pre}#macro(pdfExporterStScopedMacro)MACRO OF THE LIBRARY PAGE#end<p>Library page</p>{/pre}]]></content>
+</wiki-page>
