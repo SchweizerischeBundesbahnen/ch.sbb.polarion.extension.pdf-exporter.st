@@ -21,7 +21,7 @@ env:
   JAVA_DISTRIBUTION: temurin
   TC_EXTENSION_VERSION: 14.1.1-SNAPSHOT
   TC_ADMIN_UTILITY_VERSION: 6.0.0
-  TC_TEST_DATA_VERSION: 6.0.0
+  TC_TEST_DATA_VERSION: 6.0.1
   # The webhook cases point the exporter at the fake webhook of the fake-services extension, so that
   # extension is installed beside the others. 4.0.0 is the first version built against Polarion 2612;
   # it carries the same /api/webhook paths as 3.2.0, which a 2612 server does not load.
