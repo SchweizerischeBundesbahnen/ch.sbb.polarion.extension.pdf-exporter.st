@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wiki-page>
+<author>admin</author>
+<created>20261214120000</created>
+<title>Page Content</title>
+<type>content</type>
+<content><![CDATA[{parameter:color|type=string|value=red}
+{pre}<p>Page text read: $doc.getContent().contains("value=red")</p>{/pre}]]></content>
+</wiki-page>
