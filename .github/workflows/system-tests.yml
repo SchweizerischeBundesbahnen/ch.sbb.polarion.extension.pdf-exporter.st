@@ -19,7 +19,7 @@ concurrency:
 env:
   JAVA_VERSION: '21'
   JAVA_DISTRIBUTION: temurin
-  TC_EXTENSION_VERSION: 14.1.1-SNAPSHOT
+  TC_EXTENSION_VERSION: 14.1.2-SNAPSHOT
   TC_ADMIN_UTILITY_VERSION: 6.0.1
   TC_TEST_DATA_VERSION: 6.0.1
   # The webhook cases point the exporter at the fake webhook of the fake-services extension, so that
