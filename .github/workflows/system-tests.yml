@@ -27,7 +27,7 @@ env:
   # it carries the same /api/webhook paths as 3.2.0, which a 2612 server does not load.
   # The Velocity 2 cases need api-extender, which renders the {velocityV2} regions.
   TC_ADDITIONAL_BUNDLES: ch.sbb.polarion.extensions:ch.sbb.polarion.extension.fake-services:4.0.0,ch.sbb.polarion.extensions:ch.sbb.polarion.extension.api-extender:6.0.0
-  TC_WEASYPRINT_SERVICE_IMAGE_NAME: ghcr.io/schweizerischebundesbahnen/weasyprint-service:70.0.8
+  TC_WEASYPRINT_SERVICE_IMAGE_NAME: ghcr.io/schweizerischebundesbahnen/weasyprint-service:70.0.9
   # 14.0 builds against Polarion 2612 through the generic parent, and a 2606 server does not load it:
   # its REST paths are then answered by Polarion's own page and every case fails in setUp
   TC_POLARION_IMAGE_NAME: sbb.jfrog.io/polarion-docker/polarion/polarion:2612-0
