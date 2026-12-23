@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wiki-page>
+<author>admin</author>
+<created>20261222120000</created>
+<title>Page Names</title>
+<type>content</type>
+<content><![CDATA[{pre}
+<p>By a dot: [$!xwiki.getDocument("Specification.Named Page").getContent()]</p>
+<p>By a slash: [$!xwiki.getDocument("Specification/Named Page").getContent()]</p>
+{/pre}]]></content>
+</wiki-page>
