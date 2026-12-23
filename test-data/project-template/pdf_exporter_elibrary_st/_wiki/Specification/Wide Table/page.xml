@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><wiki-page>
+<author>admin</author>
+<created>20261222120000</created>
+<title>Wide Table</title>
+<type>content</type>
+<content><![CDATA[{pre}
+<table>
+<tr><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th><th>Column</th></tr>
+<tr><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>x</td><td>
+             Maintenance             , Safety        </td></tr>
+</table>
+{/pre}]]></content>
+</wiki-page>
